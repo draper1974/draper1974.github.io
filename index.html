@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Computer Science Revision Hub – Cambridge IGCSE, AS and A Level</title>
 <meta name="description" content="Free chapter-by-chapter revision for Cambridge IGCSE 0478 and Cambridge International AS and A Level 9618 Computer Science.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Computer Science Revision Hub">
+<meta property="og:title" content="Computer Science Revision Hub">
+<meta property="og:description" content="Free chapter-by-chapter revision and real past-paper practice for Cambridge IGCSE, AS and A Level Computer Science.">
+<meta property="og:url" content="https://draper1974.github.io/">
+<meta property="og:image" content="https://draper1974.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
@@ -137,6 +149,16 @@
   .readout .vals b{color:var(--silk);font-size:24px;margin-left:6px}
   .sw .hint{grid-column:1 / -1;margin:-8px 0 0;color:var(--silk-dim);font-size:15px}
 
+
+  /* ---------- your progress on each chip ---------- */
+  .cprog{margin-top:14px;font-size:14px;color:#D5DBDD}
+  .cprog .bar{height:6px;border-radius:3px;background:#3A4146;overflow:hidden;margin:6px 0 4px}
+  .cprog .bar i{display:block;height:100%;background:var(--led);border-radius:3px}
+  .cprog b{font-family:var(--display);color:#fff;font-size:16px}
+  .resetall{margin:34px 0 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--silk-dim);font-size:14px}
+  .resetall[hidden]{display:none}
+  .resetall button{font:600 14px var(--body);color:var(--silk);background:transparent;border:2px solid rgba(241,241,230,.45);border-radius:8px;padding:7px 14px;cursor:pointer}
+  .resetall button:hover,.resetall button:focus-visible{border-color:var(--silk);outline:none}
   footer{max-width:1120px;margin:22px auto 0;text-align:center;color:#7FA595;font-size:14px}
 
   /* ---------- narrow screens: the bus runs down the left ---------- */
@@ -197,6 +219,7 @@
             <li><b>16</b>revision resources</li>
             <li><b>10</b>chapters, Papers 1 and 2</li>
           </ul>
+          <div class="cprog" data-course="igcse" data-count="16" hidden></div>
           <span class="open">Open the IGCSE hub</span>
         </a>
       </div>
@@ -213,6 +236,7 @@
             <li><b>8</b>revision resources</li>
             <li><b>8</b>chapters, Paper 1</li>
           </ul>
+          <div class="cprog" data-course="as" data-count="8" hidden></div>
           <span class="open">Open the AS Level hub</span>
         </a>
       </div>
@@ -238,6 +262,7 @@
     </div>
     <p class="hint" id="hint">Each switch is one bit. Up is 1, down is 0. Can you make 255?</p>
   </section>
+  <p class="resetall" id="resetWrap" hidden><button type="button" id="resetAll">Reset all my progress</button><span>Clears saved scores for every course in this browser. Useful on a shared computer.</span></p>
 </main>
 <footer>Free revision for Cambridge Computer Science students.</footer>
 
@@ -273,6 +298,27 @@
       wrap.append(btn, lab); dip.append(wrap);
     });
     render();
+  })();
+</script>
+
+<script>
+  (function () {
+    var prog = {}; try { prog = JSON.parse(localStorage.getItem('cshub-progress') || '{}') || {}; } catch (e) {}
+    var any = false;
+    document.querySelectorAll('.cprog').forEach(function (el) {
+      var c = el.dataset.course, n = +el.dataset.count, started = 0, sum = 0;
+      Object.keys(prog).forEach(function (k) { var p = prog[k]; if (k.indexOf(c + '/') === 0 && p.m) { started++; sum += Math.min(100, 100 * p.s / p.m); } });
+      if (!started) return;
+      any = true; var pct = Math.round(sum / n);
+      el.innerHTML = 'Your progress <b>' + pct + '%</b><div class="bar" aria-hidden="true"><i style="width:' + Math.max(pct, 2) + '%"></i></div>' + started + ' of ' + n + ' resources started';
+      el.hidden = false;
+    });
+    if (any) document.getElementById('resetWrap').hidden = false;
+    document.getElementById('resetAll').addEventListener('click', function () {
+      if (!confirm('Reset all your progress? Saved scores for every course in this browser will be cleared.')) return;
+      try { localStorage.clear(); } catch (e) {}
+      location.reload();
+    });
   })();
 </script>
 </body>

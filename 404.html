@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found – Computer Science Revision Hub</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="https://draper1974.github.io/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="https://draper1974.github.io/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--page:#082A20;--mask:#0F4D3A;--copper:#D08C45;--silk:#F1F1E6;--silk-dim:#A9C7B8;--ic:#24282B;--pin:#B8C0C2;--led:#FF4F5E;
+        --display:'Chakra Petch','Segoe UI',sans-serif;--body:'Atkinson Hyperlegible','Segoe UI',Arial,sans-serif}
+  *{box-sizing:border-box}
+  html{background:var(--page)}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;font-family:var(--body);font-size:17px;line-height:1.55;color:var(--silk)}
+  .board{position:relative;width:100%;max-width:760px;background:var(--mask);border-radius:22px;padding:56px 56px 50px;
+         box-shadow:0 0 0 2px #145C46 inset,0 24px 60px rgba(0,0,0,.45);
+         background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.045) 1px,transparent 1.5px);background-size:22px 22px}
+  .hole{position:absolute;width:20px;height:20px;border-radius:50%;background:var(--page);box-shadow:0 0 0 5px #C9CFC8}
+  .tl{top:18px;left:18px}.tr{top:18px;right:18px}.bl{bottom:18px;left:18px}.br{bottom:18px;right:18px}
+  .code{font-family:var(--display);font-weight:600;color:var(--silk-dim);font-size:15px;margin:0 0 6px}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(32px,5.5vw,48px);line-height:1.05;margin:0 0 14px}
+  p{margin:0 0 26px;color:var(--silk-dim);max-width:34rem}
+  .trace{display:flex;align-items:center;gap:0;margin:0 0 26px}
+  .trace i{display:block;height:6px;width:120px;border-radius:3px;background:var(--copper)}
+  .trace s{display:block;width:90px;border-top:3px dashed rgba(241,241,230,.5)}
+  .trace b{display:block;width:16px;height:16px;border-radius:50%;background:#4A2326;margin-left:10px}
+  .links{display:flex;flex-wrap:wrap;gap:12px}
+  .links a{font-family:var(--display);font-weight:700;font-size:17px;text-decoration:none;color:#fff;background:var(--ic);border-radius:8px;padding:12px 18px;
+           box-shadow:0 6px 0 rgba(0,0,0,.28)}
+  .links a.main{background:var(--copper);color:#1d1408}
+  .links a:hover,.links a:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
+  .links a.main:hover,.links a.main:focus-visible{outline-color:var(--silk)}
+  @media (max-width:520px){.board{padding:52px 24px 44px}}
+</style>
+</head>
+<body>
+<main class="board">
+  <span class="hole tl" aria-hidden="true"></span><span class="hole tr" aria-hidden="true"></span>
+  <span class="hole bl" aria-hidden="true"></span><span class="hole br" aria-hidden="true"></span>
+  <p class="code">Error 404</p>
+  <h1>This page isn't on the board</h1>
+  <div class="trace" aria-hidden="true"><i></i><s></s><b></b></div>
+  <p>The link may be old or mistyped. Pick your course to get back to your revision.</p>
+  <div class="links">
+    <a class="main" href="https://draper1974.github.io/">All courses</a>
+    <a href="https://draper1974.github.io/igcse-cs-games/">IGCSE hub</a>
+    <a href="https://draper1974.github.io/as-cs-revision/">AS Level hub</a>
+  </div>
+</main>
+</body>
+</html>
