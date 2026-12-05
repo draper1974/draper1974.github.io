@@ -155,6 +155,8 @@
   .cprog .bar{height:6px;border-radius:3px;background:#3A4146;overflow:hidden;margin:6px 0 4px}
   .cprog .bar i{display:block;height:100%;background:var(--led);border-radius:3px}
   .cprog b{font-family:var(--display);color:#fff;font-size:16px}
+  .cprog .prow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .cprog .bar+.prow{margin-top:8px}
   .resetall{margin:34px 0 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--silk-dim);font-size:14px}
   .resetall[hidden]{display:none}
   .resetall button{font:600 14px var(--body);color:var(--silk);background:transparent;border:2px solid rgba(241,241,230,.45);border-radius:8px;padding:7px 14px;cursor:pointer}
@@ -220,7 +222,7 @@ footer .disc{display:block;margin-top:6px;font-size:12px}
             <li><b>16</b>revision resources</li>
             <li><b>10</b>chapters, Papers 1 and 2</li>
           </ul>
-          <div class="cprog" data-course="igcse" data-count="16" hidden></div>
+          <div class="cprog" data-course="igcse" data-papers="{&quot;Paper 1&quot;:[&quot;ch1-binary-loom&quot;,&quot;ch2-packet-post&quot;,&quot;ch3-repair-bench&quot;,&quot;ch4-software-symphony&quot;,&quot;ch5-citadel-of-the-web&quot;,&quot;ch6-red-planet-outpost&quot;],&quot;Paper 2&quot;:[&quot;ch7-drawing-office&quot;,&quot;ch7-signal-box&quot;,&quot;ch7-code-factory&quot;,&quot;ch8-byte-arcade&quot;,&quot;ch8-track-day&quot;,&quot;ch8-port-of-arrays&quot;,&quot;ch8-code-kitchen&quot;,&quot;ch8-summit-push&quot;,&quot;ch9-data-detective&quot;,&quot;ch10-logic-gate-quest&quot;]}" hidden></div>
           <span class="open">Open the IGCSE hub</span>
         </a>
       </div>
@@ -237,7 +239,7 @@ footer .disc{display:block;margin-top:6px;font-size:12px}
             <li><b>8</b>revision resources</li>
             <li><b>8</b>chapters, Paper 1</li>
           </ul>
-          <div class="cprog" data-course="as" data-count="8" hidden></div>
+          <div class="cprog" data-course="as" data-papers="{&quot;Paper 1&quot;:[&quot;ch1-deep-space-relay&quot;,&quot;ch2-skyport&quot;,&quot;ch3-automaton-workshop&quot;,&quot;ch4-deep-dive-command&quot;,&quot;ch5-grand-hotel&quot;,&quot;ch6-museum-after-dark&quot;,&quot;ch7-tech-tribunal&quot;,&quot;ch8-dig-site&quot;]}" hidden></div>
           <span class="open">Open the AS Level hub</span>
         </a>
       </div>
@@ -307,11 +309,17 @@ footer .disc{display:block;margin-top:6px;font-size:12px}
     var prog = {}; try { prog = JSON.parse(localStorage.getItem('cshub-progress') || '{}') || {}; } catch (e) {}
     var any = false;
     document.querySelectorAll('.cprog').forEach(function (el) {
-      var c = el.dataset.course, n = +el.dataset.count, started = 0, sum = 0;
-      Object.keys(prog).forEach(function (k) { var p = prog[k]; if (k.indexOf(c + '/') === 0 && p.m) { started++; sum += Math.min(100, 100 * p.s / p.m); } });
+      var c = el.dataset.course, papers = {}, started = 0, n = 0, h = '';
+      try { papers = JSON.parse(el.dataset.papers); } catch (e) {}
+      Object.keys(papers).forEach(function (t) {
+        var list = papers[t], sum = 0;
+        list.forEach(function (f) { var p = prog[c + '/' + f]; n++; if (p && p.m) { started++; sum += Math.min(100, 100 * p.s / p.m); } });
+        var pct = Math.round(sum / list.length);
+        h += '<div class="prow"><span>' + t + ' progress</span><b>' + pct + '%</b></div><div class="bar" role="progressbar" aria-label="' + t + ' progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + Math.max(pct, 2) + '%"></i></div>';
+      });
       if (!started) return;
-      any = true; var pct = Math.round(sum / n);
-      el.innerHTML = 'Your progress <b>' + pct + '%</b><div class="bar" aria-hidden="true"><i style="width:' + Math.max(pct, 2) + '%"></i></div>' + started + ' of ' + n + ' resources started';
+      any = true;
+      el.innerHTML = h + '<div class="cnt">' + started + ' of ' + n + ' resources started</div>';
       el.hidden = false;
     });
     if (any) document.getElementById('resetWrap').hidden = false;
