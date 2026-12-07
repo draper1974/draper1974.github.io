@@ -81,15 +81,15 @@
   .slot.s1::before{left:calc(-1 * var(--lead) + 44px);right:0;animation:flowX .7s ease-in .2s both}
   .slot.s2::before{left:calc(-1 * var(--gap));right:0;animation:flowX .45s linear .9s both}
   .slot.s1::before{border-radius:3px 0 0 3px}
-  .slot.s2::before{border-radius:0 3px 3px 0}
-  .slot.s3::before{left:calc(-1 * var(--gap));right:50%;background:none;border-top:3px dashed rgba(255,255,255,.6);height:0;border-radius:0}
+  .slot.s2::before{border-radius:0}
+  .slot.s3::before{left:calc(-1 * var(--gap));right:calc(50% - 3px);animation:flowX .35s linear 1.35s both;border-radius:0 3px 3px 0}
   /* stub from the bus down into the chip */
   .slot::after{content:"";position:absolute;top:0;left:calc(50% - 3px);width:6px;height:58px;border-radius:3px;
       background:linear-gradient(180deg,var(--copper) 0 42%,var(--spark) 50%,var(--copper) 58% 100%);
       background-size:100% 320%;background-position:0 100%}
   .slot.s1::after{animation:flowY .35s linear .6s both}
   .slot.s2::after{animation:flowY .35s linear 1.15s both}
-  .slot.s3::after{background:none;border-left:3px dashed rgba(255,255,255,.6);width:0;left:50%;border-radius:0}
+  .slot.s3::after{animation:flowY .35s linear 1.7s both}
   @keyframes flowX{from{background-position:100% 0}to{background-position:0 0}}
   @keyframes flowY{from{background-position:0 100%}to{background-position:0 0}}
 
@@ -107,6 +107,7 @@
   .led{position:absolute;top:16px;right:18px;width:12px;height:12px;border-radius:50%;background:var(--led-off)}
   .s1 .led{animation:ledOn .25s ease-out .95s both}
   .s2 .led{animation:ledOn .25s ease-out 1.5s both}
+  .s3 .led{animation:ledOn .25s ease-out 2.05s both}
   @keyframes ledOn{from{background:var(--led-off);box-shadow:none}
                    to{background:var(--led);box-shadow:0 0 0 3px rgba(255,79,94,.25),0 0 16px 3px rgba(255,79,94,.65)}}
   .chip h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.4vw,40px);line-height:1.05;margin:14px 0 2px;color:#fff}
@@ -180,11 +181,13 @@
     .slot.s2::before{left:19px;right:auto;top:calc(-1 * var(--gap));bottom:0;width:6px;height:auto;
         background:linear-gradient(180deg,var(--copper) 0 42%,var(--spark) 50%,var(--copper) 58% 100%);background-size:100% 320%;
         animation-name:flowY}
-    .slot.s3::before{left:20px;right:auto;top:calc(-1 * var(--gap));bottom:50%;width:0;height:auto;border-top:0;border-left:3px dashed rgba(255,255,255,.6)}
+    .slot.s3::before{left:19px;right:auto;top:calc(-1 * var(--gap));bottom:calc(50% - 3px);width:6px;height:auto;border-radius:0 0 3px 3px;
+         background:linear-gradient(180deg,var(--copper) 0 42%,var(--spark) 50%,var(--copper) 58% 100%);background-size:100% 320%;
+         animation-name:flowY}
     .slot::after{top:calc(50% - 3px);left:19px;width:34px;height:6px;
         background:linear-gradient(90deg,var(--copper) 0 42%,var(--spark) 50%,var(--copper) 58% 100%);background-size:320% 100%;background-position:100% 0}
-    .slot.s1::after,.slot.s2::after{animation-name:flowX}
-    .slot.s3::after{top:50%;left:20px;width:32px;height:0;border-left:0;border-top:3px dashed rgba(255,255,255,.6)}
+    .slot.s1::after,.slot.s2::after,.slot.s3::after{animation-name:flowX}
+    
     .sw{grid-template-columns:1fr}
     .dip{justify-self:start}
   }
@@ -247,13 +250,20 @@ footer .disc{display:block;margin-top:6px;font-size:12px}
       </div>
 
       <div class="slot s3">
-        <div class="footprint" aria-label="A Level, coming soon">
-          <span class="pads l" aria-hidden="true"></span><span class="pads r" aria-hidden="true"></span>
+        <a class="card chip" href="/alevel-cs-revision/">
+          <span class="pins l" aria-hidden="true"></span><span class="pins r" aria-hidden="true"></span>
+          <span class="notch" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span>
+          <span class="led" aria-hidden="true"></span>
           <span class="des" aria-hidden="true">U3</span>
           <h2>A Level</h2>
           <p class="spec">Cambridge International A Level Computer Science 9618</p>
-          <p class="soon">Coming soon<small>This chip hasn't been fitted yet.</small></p>
-        </div>
+          <ul class="facts">
+            <li><b>10</b>revision resources</li>
+            <li><b>6</b>chapters, Paper 3</li>
+          </ul>
+          <div class="cprog" data-course="alevel" data-papers="{&quot;Paper 3&quot;:[&quot;ch13-bit-vault&quot;,&quot;ch14-packet-run&quot;,&quot;ch15-chip-builder&quot;,&quot;ch16-control-room&quot;,&quot;ch16-page-fault&quot;,&quot;ch16-compiler&quot;,&quot;ch17-courier&quot;,&quot;ch17-whose-key&quot;,&quot;ch17-be-eve&quot;,&quot;ch18-machine-minds&quot;]}" hidden></div>
+          <span class="open">Open the A Level hub</span>
+        </a>
       </div>
     </div>
   </div>
