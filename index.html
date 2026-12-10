@@ -19,328 +19,414 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=TASA+Orbiter:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --page:#DCE5EC;       /* the bench under the board */
-    --mask:#2C6BAA;       /* mid blue solder mask */
-    --mask-dark:#255E98;
-    --copper:#F0B866;
-    --spark:#FFF0CF;
-    --silk:#FFFFFF;       /* silkscreen white */
-    --silk-dim:#E8F0F8;
-    --ic:#24282B;         /* chip body */
-    --pin:#B8C0C2;
-    --led:#FFB21F;
-    --led-off:#5A4418;
-    --dip:#B3262E;
-    --gap:28px;
-    --lead:64px;          /* room for the power connector */
-    --display:'Overpass', Arial, sans-serif;
-    --body:'Overpass', Arial, sans-serif;
-    --mono:'Overpass Mono', monospace;
-    --link-on-chip:#F0B866;  /* gold links on the black chips */
+    --bg:#080808;
+    --panel:#0E0E0E;
+    --line:#222222;       /* panel borders */
+    --rule:#1C1C1C;       /* page dividers */
+    --outline:#2A2A2A;    /* button outlines */
+    --text:#EDEBE5;
+    --muted:#979D97;
+    --dim:#7E847E;
+    --accent:#FBD509;
+    --accent-hover:#FFE34D;
+    --pink:#FF6B8A;
+    --off:#3A3D3A;        /* orbit dots of the other courses */
+    --font:'TASA Orbiter', Arial, sans-serif;
   }
   *{box-sizing:border-box}
-  html{background:var(--page)}
-  body{margin:0;font-family:var(--body);font-size:17px;line-height:1.55;color:var(--silk);
-       background:var(--page);min-height:100vh;padding:28px 18px 40px}
+  html,body{margin:0;background:var(--bg)}
+  body{color:var(--text);font:400 15px/1.6 var(--font)}
+  a{color:var(--text)}
+  a:hover{color:var(--accent)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .caps{font-size:11px;letter-spacing:.12em;text-transform:uppercase}
 
-  /* ---------- the board ---------- */
-  .board{position:relative;max-width:1120px;margin:0 auto;background:var(--mask);border-radius:22px;
-         padding:56px 64px 52px;box-shadow:0 0 0 2px #3A7BBD inset, 0 18px 40px rgba(0,0,0,.28);
-         background-image:
-           radial-gradient(circle at 1px 1px, rgba(255,255,255,.06) 1px, transparent 1.5px);
-         background-size:22px 22px;overflow:hidden}
-  .hole{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--page);
-        box-shadow:0 0 0 5px #C9CFC8, 0 0 0 6px rgba(0,0,0,.25)}
-  .hole.tl{top:20px;left:20px}.hole.tr{top:20px;right:20px}.hole.bl{bottom:20px;left:20px}.hole.br{bottom:20px;right:20px}
-  .rev{position:absolute;top:22px;right:60px;font-family:var(--mono);font-size:13px;color:var(--silk-dim);letter-spacing:.06em}
+  .shell{position:relative;overflow:hidden;height:100vh;min-height:520px;display:flex;flex-direction:column}
+  .sky{position:absolute;inset:0;z-index:0;pointer-events:none}
+  .sky span{position:absolute;border-radius:50%}
+  .tw{animation:twinkle 5s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:var(--o)}50%{opacity:.04}}
 
-  /* ---------- heading ---------- */
-  .intro{max-width:44rem}
-  h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,6.2vw,68px);line-height:1.02;letter-spacing:-.01em;margin:0 0 18px;color:var(--silk)}
-  h1 .line{display:block}
-  h1 .line + .line{color:var(--silk)}
-  .intro p{margin:0;color:var(--silk-dim);font-size:18px;max-width:38rem}
+  /* top bar */
+  .top{position:relative;z-index:1;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:16px 32px;border-bottom:1px solid var(--rule)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.02em}
+  .mark{display:inline-flex;gap:3px}
+  .mark i{width:6px;height:16px;background:var(--accent)}
+  .mark i:nth-child(2){background:var(--text)}
+  .mark i:nth-child(3){background:var(--muted)}
+  .tally{color:var(--muted)}
+  .tally b{font-weight:400;color:var(--text)}
 
-  /* ---------- circuit: connector, traces and chips ---------- */
-  .circuit{position:relative;margin-top:64px;padding-left:var(--lead)}
-  .j1{position:absolute;left:0;top:-18px;width:44px;height:42px;border-radius:6px;background:#E9E4D6;
-      box-shadow:inset 0 -6px 0 #CFC7B3}
-  .j1::before,.j1::after{content:"";position:absolute;top:12px;width:9px;height:9px;border-radius:2px;background:#5B4A2E}
-  .j1::before{left:9px}.j1::after{right:9px}
-  .j1-label{position:absolute;left:0;top:30px;font-family:var(--mono);font-size:13px;color:var(--silk-dim);white-space:nowrap}
+  /* three columns: list | orbit | text */
+  .cols{position:relative;z-index:1;flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,4.4fr) minmax(0,4fr) minmax(0,4fr);gap:32px 40px;padding:20px 32px 18px}
+  .c-text{grid-column:3;grid-row:1;min-height:0;display:flex;flex-direction:column;gap:18px}
+  .c-orbit{grid-column:2;grid-row:1;min-height:0;display:flex;align-items:center;justify-content:center}
+  .c-list{grid-column:1;grid-row:1;min-height:0;display:flex;flex-direction:column}
 
-  .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
-  .slot{position:relative;padding-top:58px;display:flex}
-  /* bus segment along the top of each slot */
-  .slot::before{content:"";position:absolute;top:0;height:6px;border-radius:3px;
-      background:linear-gradient(90deg,var(--copper) 0 42%,var(--spark) 50%,var(--copper) 58% 100%);
-      background-size:320% 100%;background-position:100% 0}
-  .slot.s1::before{left:calc(-1 * var(--lead) + 44px);right:0;animation:flowX .7s ease-in .2s both}
-  .slot.s2::before{left:calc(-1 * var(--gap));right:0;animation:flowX .45s linear .9s both}
-  .slot.s1::before{border-radius:3px 0 0 3px}
-  .slot.s2::before{border-radius:0}
-  .slot.s3::before{left:calc(-1 * var(--gap));right:calc(50% - 3px);animation:flowX .35s linear 1.35s both;border-radius:0 3px 3px 0}
-  /* stub from the bus down into the chip */
-  .slot::after{content:"";position:absolute;top:0;left:calc(50% - 3px);width:6px;height:58px;border-radius:3px;
-      background:linear-gradient(180deg,var(--copper) 0 42%,var(--spark) 50%,var(--copper) 58% 100%);
-      background-size:100% 320%;background-position:0 100%}
-  .slot.s1::after{animation:flowY .35s linear .6s both}
-  .slot.s2::after{animation:flowY .35s linear 1.15s both}
-  .slot.s3::after{animation:flowY .35s linear 1.7s both}
-  @keyframes flowX{from{background-position:100% 0}to{background-position:0 0}}
-  @keyframes flowY{from{background-position:0 100%}to{background-position:0 0}}
+  h1{margin:0;font-weight:700;font-size:clamp(30px,5.2vh,44px);line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+  .lede{margin:0;color:var(--muted)}
 
-  /* ---------- a fitted chip ---------- */
-  .chip{position:relative;flex:1;display:flex;flex-direction:column;gap:4px;background:var(--ic);color:#E7EBEC;
-        border-radius:8px;padding:30px 28px 26px;text-decoration:none;
-        box-shadow:0 10px 0 rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.06);
-        transition:transform .18s ease, box-shadow .18s ease}
-  .chip .pins{position:absolute;top:26px;bottom:26px;width:10px;
-        background:repeating-linear-gradient(180deg,var(--pin) 0 9px,transparent 9px 22px)}
-  .chip .pins.l{left:-10px;border-radius:2px 0 0 2px}.chip .pins.r{right:-10px}
-  .chip .notch{position:absolute;top:-1px;left:calc(50% - 14px);width:28px;height:14px;border-radius:0 0 14px 14px;background:var(--mask)}
-  .chip .dot{position:absolute;top:16px;left:16px;width:9px;height:9px;border-radius:50%;background:#3A4044}
-  .des{font-family:var(--mono);font-weight:600;font-size:14px;color:#8E989C;margin-left:18px;margin-top:-14px}
-  .led{position:absolute;top:16px;right:18px;width:12px;height:12px;border-radius:50%;background:var(--led-off)}
-  .s1 .led{animation:ledOn .25s ease-out .95s both}
-  .s2 .led{animation:ledOn .25s ease-out 1.5s both}
-  .s3 .led{animation:ledOn .25s ease-out 2.05s both}
-  @keyframes ledOn{from{background:var(--led-off);box-shadow:none}
-                   to{background:var(--led);box-shadow:0 0 0 3px rgba(255,79,94,.25),0 0 16px 3px rgba(255,79,94,.65)}}
-  .chip h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.4vw,40px);line-height:1.05;margin:14px 0 2px;color:#fff}
-  .spec{font-size:15px;color:#B9C3C6;margin:0}
-  .facts{margin:16px 0 0;padding:14px 0 0;border-top:1px solid #3A4146;list-style:none;display:grid;gap:4px;font-size:15px;color:#D5DBDD}
-  .facts b{font-family:var(--display);font-size:22px;color:#fff;margin-right:6px}
-  .open{margin-top:auto;padding-top:20px;font-family:var(--display);font-weight:700;font-size:17px;color:var(--link-on-chip);
-        display:inline-flex;align-items:center;gap:10px}
-  .open::after{content:"";width:22px;height:6px;border-radius:3px;background:var(--link-on-chip);transition:width .18s ease}
-  a.chip:hover,a.chip:focus-visible{transform:translateY(-4px);box-shadow:0 14px 0 rgba(0,0,0,.28), 0 0 0 3px var(--copper);outline:none}
-  a.chip:hover .open::after,a.chip:focus-visible .open::after{width:40px}
+  .tabs{margin-top:auto;display:flex;gap:4px}
+  .tab{flex:1;min-height:44px;padding:0 10px;border:1px solid var(--outline);background:transparent;color:var(--muted);cursor:pointer;font:inherit;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+  .tab:hover{color:var(--text);border-color:var(--muted)}
+  .tab[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
 
-  /* ---------- the empty footprint ---------- */
-  .footprint{position:relative;flex:1;display:flex;flex-direction:column;gap:4px;border:3px dashed rgba(255,255,255,.6);
-        border-radius:8px;padding:27px 25px 23px;color:var(--silk)}
-  .footprint .pads{position:absolute;top:23px;bottom:23px;width:10px;
-        background:repeating-linear-gradient(180deg,#C9CFC8 0 9px,transparent 9px 22px)}
-  .footprint .pads.l{left:-13px}.footprint .pads.r{right:-13px}
-  .footprint .des{color:var(--silk-dim)}
-  .footprint h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.4vw,40px);line-height:1.05;margin:14px 0 2px}
-  .footprint .spec{color:var(--silk-dim)}
-  .soon{margin-top:auto;padding-top:20px;font-family:var(--display);font-weight:600;font-size:17px;color:var(--silk)}
-  .soon small{display:block;font-family:var(--body);font-weight:400;font-size:15px;color:var(--silk-dim);margin-top:2px}
+  .switch{border:1px solid var(--line);background:var(--panel)}
+  .switch h2{margin:0;padding:12px 16px 0;font-weight:400;color:var(--muted)}
+  .bits{padding:12px 16px 10px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+  .bit{display:flex;flex-direction:column;gap:6px}
+  .bit button{height:44px;border:1px solid var(--outline);background:var(--bg);color:var(--text);cursor:pointer;font:inherit;font-size:18px;padding:0}
+  .bit button:hover{border-color:var(--muted)}
+  .bit button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+  .bit span{text-align:center;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .readout{margin:0;padding:10px 16px 0;border-top:1px solid var(--line);font-size:13px}
+  .readout .k{color:var(--pink)}
+  .readout .v{color:var(--accent)}
+  .readout .c{color:var(--muted)}
+  .hint{margin:0;padding:2px 16px 12px;font-size:13px;color:var(--muted)}
 
-  /* ---------- SW1: the binary switch ---------- */
-  .sw{margin-top:70px;display:grid;grid-template-columns:auto 1fr;gap:28px 40px;align-items:center}
-  .sw h3{grid-column:1 / -1;margin:0;font-family:var(--display);font-weight:600;font-size:20px;color:var(--silk)}
-  .sw h3 span{color:var(--silk-dim);font-weight:500;margin-right:10px}
-  .dip{display:inline-flex;gap:6px;background:var(--dip);padding:12px 12px 10px;border-radius:6px;
-       box-shadow:0 6px 0 rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.18)}
-  .bit{display:flex;flex-direction:column;align-items:center;gap:8px}
-  .bit button{width:30px;height:56px;border:0;border-radius:4px;background:#7E1B21;position:relative;cursor:pointer;padding:0}
-  .bit button::after{content:"";position:absolute;left:4px;right:4px;bottom:4px;height:22px;border-radius:3px;background:#F4F2EA;
-       box-shadow:0 2px 0 rgba(0,0,0,.3);transition:bottom .12s ease}
-  .bit button[aria-pressed="true"]::after{bottom:30px}
-  .bit button:focus-visible{outline:3px solid var(--spark);outline-offset:3px}
-  .bit span{font-family:var(--mono);font-size:13px;color:#FFD9D2}
-  .readout{font-family:var(--display)}
-  .readout .bin{font-family:var(--mono);font-size:clamp(30px,4.4vw,46px);font-weight:700;letter-spacing:.04em;color:var(--silk)}
-  .readout .bin i{font-style:normal;color:var(--copper)}
-  .readout .vals{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:4px;font-size:18px;color:var(--silk-dim)}
-  .readout .vals b{color:var(--silk);font-size:24px;margin-left:6px}
-  .sw .hint{grid-column:1 / -1;margin:-8px 0 0;color:var(--silk-dim);font-size:15px}
+  /* orbit */
+  .orbit{position:relative;width:min(100%,52vh);aspect-ratio:1/1}
+  .orbit .ring{position:absolute;inset:0;border-radius:50%;border:1px dashed #262626}
+  .orbit .ring.inner{inset:18%;border-color:var(--rule)}
+  .orbit .dust span{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--accent)}
+  .spin{position:absolute;inset:0;animation:spin 120s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .spin span{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--off);transition:background-color .3s ease,opacity .3s ease}
+  .centre{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+  .centre .n{font-weight:700;font-size:clamp(56px,11vh,96px);line-height:1;letter-spacing:-.05em}
+  .centre .caps{letter-spacing:.14em;color:var(--muted)}
+  .centre .caps.dim{color:var(--dim)}
 
+  /* resource list */
+  .panel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--panel)}
+  .course{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+  .course[hidden]{display:none}
+  .course + .course{border-top:1px solid var(--line)}
+  .head{flex:0 0 auto;padding:16px 18px 12px;border-bottom:1px solid var(--line)}
+  .head .code{margin:0;color:var(--accent)}
+  .head .desc{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+  .list{flex:1 1 auto;min-height:0;overflow-y:auto;padding:8px 18px;scrollbar-width:thin;scrollbar-color:var(--outline) transparent}
+  .res{position:relative;display:flex;gap:12px;padding:3px 0;font-size:13px;line-height:1.4;text-decoration:none}
+  .res .ch{flex:0 0 46px;color:var(--pink);font-variant-numeric:tabular-nums}
+  .res .rn{flex:1 1 auto;min-width:0}
+  .res:hover .rn,.res:focus-visible .rn{color:var(--accent)}
+  .res .pct{flex:0 0 auto;color:var(--muted);font-variant-numeric:tabular-nums}
+  .res .bar{position:absolute;left:58px;right:0;bottom:0;height:2px}
+  .res .bar i{display:block;height:100%;background:var(--accent)}
+  .foot{flex:0 0 auto;padding:12px 18px;border-top:1px solid var(--line)}
+  .foot a{color:var(--accent);text-decoration:none}
+  .foot a:hover{color:var(--accent-hover)}
 
-  /* ---------- your progress on each chip ---------- */
-  .cprog{margin-top:14px;font-size:14px;color:#D5DBDD}
-  .cprog .bar{height:6px;border-radius:3px;background:#3A4146;overflow:hidden;margin:6px 0 4px}
-  .cprog .bar i{display:block;height:100%;background:var(--led);border-radius:3px}
-  .cprog b{font-family:var(--display);color:#fff;font-size:16px}
-  .cprog .prow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-  .cprog .bar+.prow{margin-top:8px}
-  .resetall{margin:34px 0 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--silk-dim);font-size:14px}
-  .resetall[hidden]{display:none}
-  .resetall button{font:600 14px var(--body);color:var(--silk);background:transparent;border:2px solid rgba(255,255,255,.6);border-radius:8px;padding:7px 14px;cursor:pointer}
-  .resetall button:hover,.resetall button:focus-visible{border-color:var(--silk);outline:none}
-  footer{max-width:1120px;margin:22px auto 0;text-align:center;color:#41566A;font-size:14px}
+  /* footer */
+  .bottom{position:relative;z-index:1;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px 24px;padding:12px 32px;border-top:1px solid var(--rule);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .bottom p{margin:0}
+  .reset{flex:0 0 auto;min-height:32px;padding:0 12px;border:1px solid var(--outline);background:transparent;color:var(--muted);cursor:pointer;font:inherit;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+  .reset:hover{color:var(--text);border-color:var(--muted)}
+  .reset[hidden]{display:none}
 
-  /* ---------- narrow screens: the bus runs down the left ---------- */
-  @media (max-width:820px){
-    .board{padding:64px 22px 48px}
-    .rev{right:52px;top:24px}
-    .circuit{padding-left:0;margin-top:96px}
-    .j1{top:-70px;left:0}
-    .j1-label{left:54px;top:-58px}
-    .chips{grid-template-columns:1fr}
-    .slot{padding-top:0;padding-left:52px}
-    .slot.s1::before{left:19px;right:auto;top:-28px;bottom:0;width:6px;height:auto;
-        background:linear-gradient(180deg,var(--copper) 0 42%,var(--spark) 50%,var(--copper) 58% 100%);background-size:100% 320%;
-        animation-name:flowY}
-    .slot.s2::before{left:19px;right:auto;top:calc(-1 * var(--gap));bottom:0;width:6px;height:auto;
-        background:linear-gradient(180deg,var(--copper) 0 42%,var(--spark) 50%,var(--copper) 58% 100%);background-size:100% 320%;
-        animation-name:flowY}
-    .slot.s3::before{left:19px;right:auto;top:calc(-1 * var(--gap));bottom:calc(50% - 3px);width:6px;height:auto;border-radius:0 0 3px 3px;
-         background:linear-gradient(180deg,var(--copper) 0 42%,var(--spark) 50%,var(--copper) 58% 100%);background-size:100% 320%;
-         animation-name:flowY}
-    .slot::after{top:calc(50% - 3px);left:19px;width:34px;height:6px;
-        background:linear-gradient(90deg,var(--copper) 0 42%,var(--spark) 50%,var(--copper) 58% 100%);background-size:320% 100%;background-position:100% 0}
-    .slot.s1::after,.slot.s2::after,.slot.s3::after{animation-name:flowX}
-    
-    .sw{grid-template-columns:1fr}
-    .dip{justify-self:start}
+  .rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  /* short laptop screens: tighten the right-hand column so the switch clears the footer */
+  @media (min-width:1001px) and (max-height:660px){
+    .c-text{gap:12px}
+    .lede{font-size:14px;line-height:1.5}
+    .bits{padding-top:10px;padding-bottom:8px}
+    .hint{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0}
+    .readout{padding-bottom:10px}
   }
-  @media (max-width:420px){ .bit button{width:26px} .dip{gap:4px;padding:10px 8px 8px} }
-
+  @media (max-width:1000px){
+    .shell{height:auto;min-height:100vh}
+    .top{padding:14px 20px}
+    .cols{grid-template-columns:minmax(0,1fr);padding:24px 20px}
+    .c-text,.c-orbit,.c-list{grid-column:1;grid-row:auto}
+    h1{font-size:36px}
+    .sky{opacity:.55}     /* the text sits over the specks when stacked */
+    .orbit{width:min(100%,360px)}
+    .list{overflow:visible}
+    .bottom{padding:12px 20px;flex-wrap:wrap}
+  }
   @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation-duration:0s !important;animation-delay:0s !important;transition:none !important}
+    .spin,.rise,.tw{animation:none}
+    .spin span{transition:none}
   }
-footer .disc{display:block;margin-top:6px;font-size:12px}
 </style>
 </head>
 <body>
-<main class="board">
-  <span class="hole tl" aria-hidden="true"></span><span class="hole tr" aria-hidden="true"></span>
-  <span class="hole bl" aria-hidden="true"></span><span class="hole br" aria-hidden="true"></span>
-  <span class="rev" aria-hidden="true">REV 2026.12</span>
+<div class="shell">
+  <div class="sky" id="sky" aria-hidden="true"></div>
 
-  <div class="intro">
-    <h1><span class="line">Computer Science</span><span class="line">Revision Hub</span></h1>
-    <p>Pick your course. Each one has a revision resource for every chapter, with lessons to work through and exam-style questions with full mark points.</p>
-  </div>
+  <header class="top">
+    <span class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Revision Hub</span>
+    <span class="tally caps" id="tally">Free</span>
+  </header>
 
-  <div class="circuit">
-    <span class="j1" aria-hidden="true"></span>
-    <span class="j1-label" aria-hidden="true">J1 power</span>
+  <main class="cols">
 
-    <div class="chips">
-      <div class="slot s1">
-        <a class="card chip" href="/igcse-cs-games/">
-          <span class="pins l" aria-hidden="true"></span><span class="pins r" aria-hidden="true"></span>
-          <span class="notch" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span>
-          <span class="led" aria-hidden="true"></span>
-          <span class="des" aria-hidden="true">U1</span>
-          <h2>IGCSE</h2>
-          <p class="spec">Cambridge IGCSE Computer Science 0478</p>
-          <ul class="facts">
-            <li><b>16</b>revision resources</li>
-            <li><b>10</b>chapters, Papers 1 and 2</li>
-          </ul>
-          <div class="cprog" data-course="igcse" data-papers="{&quot;Paper 1&quot;:[&quot;ch1-binary-loom&quot;,&quot;ch2-packet-post&quot;,&quot;ch3-repair-bench&quot;,&quot;ch4-software-symphony&quot;,&quot;ch5-citadel-of-the-web&quot;,&quot;ch6-red-planet-outpost&quot;],&quot;Paper 2&quot;:[&quot;ch7-drawing-office&quot;,&quot;ch7-signal-box&quot;,&quot;ch7-code-factory&quot;,&quot;ch8-byte-arcade&quot;,&quot;ch8-track-day&quot;,&quot;ch8-port-of-arrays&quot;,&quot;ch8-code-kitchen&quot;,&quot;ch8-summit-push&quot;,&quot;ch9-data-detective&quot;,&quot;ch10-logic-gate-quest&quot;]}" hidden></div>
-          <span class="open">Open the IGCSE hub</span>
-        </a>
+    <div class="c-text rise">
+      <h1>Computer Science revision, one chapter at a time.</h1>
+      <p class="lede">Lessons to work through and exam-style questions with full mark points, for every chapter of Cambridge IGCSE, AS and A Level. Your progress is saved in this browser.</p>
+
+      <div class="tabs" role="group" aria-label="Choose a course">
+        <button class="tab" type="button" data-for="igcse" aria-pressed="true">IGCSE</button>
+        <button class="tab" type="button" data-for="as" aria-pressed="false">AS Level</button>
+        <button class="tab" type="button" data-for="alevel" aria-pressed="false">A Level</button>
       </div>
 
-      <div class="slot s2">
-        <a class="card chip" href="/as-cs-revision/">
-          <span class="pins l" aria-hidden="true"></span><span class="pins r" aria-hidden="true"></span>
-          <span class="notch" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span>
-          <span class="led" aria-hidden="true"></span>
-          <span class="des" aria-hidden="true">U2</span>
-          <h2>AS Level</h2>
-          <p class="spec">Cambridge International AS Level Computer Science 9618</p>
-          <ul class="facts">
-            <li><b>13</b>revision resources</li>
-            <li><b>12</b>chapters, Papers 1 and 2</li>
-          </ul>
-          <div class="cprog" data-course="as" data-papers="{&quot;Paper 1&quot;:[&quot;ch1-deep-space-relay&quot;,&quot;ch2-skyport&quot;,&quot;ch3-automaton-workshop&quot;,&quot;ch4-deep-dive-command&quot;,&quot;ch5-grand-hotel&quot;,&quot;ch6-museum-after-dark&quot;,&quot;ch7-tech-tribunal&quot;,&quot;ch8-dig-site&quot;],&quot;Paper 2&quot;:[&quot;ch9-clockwork-workshop&quot;,&quot;ch10-night-market&quot;,&quot;ch10-railway-depot&quot;,&quot;ch11-shipyard&quot;,&quot;ch12-theme-park&quot;]}" hidden></div>
-          <span class="open">Open the AS Level hub</span>
-        </a>
-      </div>
+      <section class="switch" aria-labelledby="sw">
+        <h2 class="caps" id="sw">8-bit switch · flip to make a number</h2>
+        <div class="bits" id="bits" role="group" aria-label="8-bit switch, most significant bit first"></div>
+        <p class="readout" id="readout"></p>
+        <p class="hint" id="hint" aria-live="polite"></p>
+      </section>
+    </div>
 
-      <div class="slot s3">
-        <a class="card chip" href="/alevel-cs-revision/">
-          <span class="pins l" aria-hidden="true"></span><span class="pins r" aria-hidden="true"></span>
-          <span class="notch" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span>
-          <span class="led" aria-hidden="true"></span>
-          <span class="des" aria-hidden="true">U3</span>
-          <h2>A Level</h2>
-          <p class="spec">Cambridge International A Level Computer Science 9618</p>
-          <ul class="facts">
-            <li><b>14</b>revision resources</li>
-            <li><b>7</b>chapters, Papers 3 and 4</li>
-          </ul>
-          <div class="cprog" data-course="alevel" data-papers="{&quot;Paper 3&quot;:[&quot;ch13-bit-vault&quot;,&quot;ch14-packet-run&quot;,&quot;ch15-chip-builder&quot;,&quot;ch16-control-room&quot;,&quot;ch16-page-fault&quot;,&quot;ch16-compiler&quot;,&quot;ch17-courier&quot;,&quot;ch17-whose-key&quot;,&quot;ch17-be-eve&quot;,&quot;ch18-machine-minds&quot;],&quot;Paper 4&quot;:[&quot;ch20-class-act&quot;,&quot;ch20-object-factory&quot;,&quot;ch20-machine-room&quot;,&quot;ch20-case-closed&quot;]}" hidden></div>
-          <span class="open">Open the A Level hub</span>
-        </a>
+    <div class="c-orbit" aria-hidden="true">
+      <div class="orbit">
+        <div class="ring"></div>
+        <div class="ring inner"></div>
+        <div class="dust" id="dust"></div>
+        <div class="spin" id="ring"></div>
+        <div class="centre">
+          <span class="n" id="oCount"></span>
+          <span class="caps" id="oName"></span>
+          <span class="caps dim" id="oPapers"></span>
+        </div>
       </div>
     </div>
-  </div>
 
-  <section class="sw" aria-labelledby="sw-title">
-    <h3 id="sw-title"><span>SW1</span>Flip the switches to make a number</h3>
-    <div class="dip" id="dip" role="group" aria-label="8-bit switch, most significant bit first"></div>
-    <div class="readout" aria-live="polite">
-      <div class="bin" id="bin">00000000</div>
-      <div class="vals"><span>Denary<b id="den">0</b></span><span>Hex<b id="hex">00</b></span></div>
+    <div class="c-list">
+      <div class="panel">
+<!--
+  THE RESOURCE LIST is the single source of truth for this page.
+  To add a resource, add one <a class="res"> line in its course, in course order:
+    href = /<repo>/<folder>/   data-ch = chapter number   data-paper = paper number
+  The counts, chapter codes, orbit, chapter/paper lines and top bar are all worked out from these lines.
+  They are plain HTML (not built by the script) so the standard link check finds every one.
+-->
+        <section class="course" id="c-igcse" data-course="igcse" data-name="IGCSE" aria-label="IGCSE resources">
+          <div class="head">
+            <p class="code caps">Cambridge IGCSE · 0478</p>
+            <p class="desc">Data representation to Boolean logic, taught step by step and tested with exam-style questions.</p>
+          </div>
+          <div class="list">
+            <a class="res" href="/igcse-cs-games/ch1-binary-loom/" data-ch="1" data-paper="1">The Binary Loom</a>
+            <a class="res" href="/igcse-cs-games/ch2-packet-post/" data-ch="2" data-paper="1">Packet Post</a>
+            <a class="res" href="/igcse-cs-games/ch3-repair-bench/" data-ch="3" data-paper="1">The Repair Bench</a>
+            <a class="res" href="/igcse-cs-games/ch4-software-symphony/" data-ch="4" data-paper="1">Software Symphony</a>
+            <a class="res" href="/igcse-cs-games/ch5-citadel-of-the-web/" data-ch="5" data-paper="1">Citadel of the Web</a>
+            <a class="res" href="/igcse-cs-games/ch6-red-planet-outpost/" data-ch="6" data-paper="1">Red Planet Outpost</a>
+            <a class="res" href="/igcse-cs-games/ch7-drawing-office/" data-ch="7" data-paper="2">The Drawing Office</a>
+            <a class="res" href="/igcse-cs-games/ch7-signal-box/" data-ch="7" data-paper="2">The Signal Box</a>
+            <a class="res" href="/igcse-cs-games/ch7-code-factory/" data-ch="7" data-paper="2">Code Factory</a>
+            <a class="res" href="/igcse-cs-games/ch8-byte-arcade/" data-ch="8" data-paper="2">Byte Arcade</a>
+            <a class="res" href="/igcse-cs-games/ch8-track-day/" data-ch="8" data-paper="2">Track Day</a>
+            <a class="res" href="/igcse-cs-games/ch8-port-of-arrays/" data-ch="8" data-paper="2">Port of Arrays</a>
+            <a class="res" href="/igcse-cs-games/ch8-code-kitchen/" data-ch="8" data-paper="2">The Code Kitchen</a>
+            <a class="res" href="/igcse-cs-games/ch8-summit-push/" data-ch="8" data-paper="2">Summit Push</a>
+            <a class="res" href="/igcse-cs-games/ch9-data-detective/" data-ch="9" data-paper="2">Data Detective</a>
+            <a class="res" href="/igcse-cs-games/ch10-logic-gate-quest/" data-ch="10" data-paper="2">Logic Gate Quest</a>
+          </div>
+          <div class="foot caps"><a class="card" href="/igcse-cs-games/">Open the IGCSE hub ›</a></div>
+        </section>
+
+        <section class="course" id="c-as" data-course="as" data-name="AS Level" aria-label="AS Level resources">
+          <div class="head">
+            <p class="code caps">Cambridge International AS · 9618</p>
+            <p class="desc">Information representation to software development, with real SQL you can run in The Dig Site.</p>
+          </div>
+          <div class="list">
+            <a class="res" href="/as-cs-revision/ch1-deep-space-relay/" data-ch="1" data-paper="1">Deep Space Relay</a>
+            <a class="res" href="/as-cs-revision/ch2-skyport/" data-ch="2" data-paper="1">Skyport</a>
+            <a class="res" href="/as-cs-revision/ch3-automaton-workshop/" data-ch="3" data-paper="1">The Automaton Workshop</a>
+            <a class="res" href="/as-cs-revision/ch4-deep-dive-command/" data-ch="4" data-paper="1">Deep Dive Command</a>
+            <a class="res" href="/as-cs-revision/ch5-grand-hotel/" data-ch="5" data-paper="1">The Grand Hotel</a>
+            <a class="res" href="/as-cs-revision/ch6-museum-after-dark/" data-ch="6" data-paper="1">Museum After Dark</a>
+            <a class="res" href="/as-cs-revision/ch7-tech-tribunal/" data-ch="7" data-paper="1">The Tech Tribunal</a>
+            <a class="res" href="/as-cs-revision/ch8-dig-site/" data-ch="8" data-paper="1">The Dig Site</a>
+            <a class="res" href="/as-cs-revision/ch9-clockwork-workshop/" data-ch="9" data-paper="2">Clockwork Workshop</a>
+            <a class="res" href="/as-cs-revision/ch10-night-market/" data-ch="10" data-paper="2">The Night Market</a>
+            <a class="res" href="/as-cs-revision/ch10-railway-depot/" data-ch="10" data-paper="2">The Railway Depot</a>
+            <a class="res" href="/as-cs-revision/ch11-shipyard/" data-ch="11" data-paper="2">The Shipyard</a>
+            <a class="res" href="/as-cs-revision/ch12-theme-park/" data-ch="12" data-paper="2">The Theme Park</a>
+          </div>
+          <div class="foot caps"><a class="card" href="/as-cs-revision/">Open the AS Level hub ›</a></div>
+        </section>
+
+        <section class="course" id="c-alevel" data-course="alevel" data-name="A Level" aria-label="A Level resources">
+          <div class="head">
+            <p class="code caps">Cambridge International A Level · 9618</p>
+            <p class="desc">Chapters 13 to 18 and 20.1. Chapter 19 and Chapter 20.2 are on the way.</p>
+          </div>
+          <div class="list">
+            <a class="res" href="/alevel-cs-revision/ch13-bit-vault/" data-ch="13" data-paper="3">Bit Vault</a>
+            <a class="res" href="/alevel-cs-revision/ch14-packet-run/" data-ch="14" data-paper="3">Packet Run</a>
+            <a class="res" href="/alevel-cs-revision/ch15-chip-builder/" data-ch="15" data-paper="3">Chip Builder</a>
+            <a class="res" href="/alevel-cs-revision/ch16-control-room/" data-ch="16" data-paper="3">The Control Room</a>
+            <a class="res" href="/alevel-cs-revision/ch16-page-fault/" data-ch="16" data-paper="3">Page Fault</a>
+            <a class="res" href="/alevel-cs-revision/ch16-compiler/" data-ch="16" data-paper="3">The Compiler</a>
+            <a class="res" href="/alevel-cs-revision/ch17-courier/" data-ch="17" data-paper="3">The Courier</a>
+            <a class="res" href="/alevel-cs-revision/ch17-whose-key/" data-ch="17" data-paper="3">Whose Key?</a>
+            <a class="res" href="/alevel-cs-revision/ch17-be-eve/" data-ch="17" data-paper="3">Be Eve</a>
+            <a class="res" href="/alevel-cs-revision/ch18-machine-minds/" data-ch="18" data-paper="3">Machine Minds</a>
+            <a class="res" href="/alevel-cs-revision/ch20-class-act/" data-ch="20" data-paper="4">Class Act</a>
+            <a class="res" href="/alevel-cs-revision/ch20-object-factory/" data-ch="20" data-paper="4">Object Factory</a>
+            <a class="res" href="/alevel-cs-revision/ch20-machine-room/" data-ch="20" data-paper="4">The Machine Room</a>
+            <a class="res" href="/alevel-cs-revision/ch20-case-closed/" data-ch="20" data-paper="4">Case Closed</a>
+          </div>
+          <div class="foot caps"><a class="card" href="/alevel-cs-revision/">Open the A Level hub ›</a></div>
+        </section>
+      </div>
     </div>
-    <p class="hint" id="hint">Each switch is one bit. Up is 1, down is 0. Can you make 255?</p>
-  </section>
-  <p class="resetall" id="resetWrap" hidden><button type="button" id="resetAll">Reset all my progress</button><span>Clears saved scores for every course in this browser. Useful on a shared computer.</span></p>
-</main>
-<footer>Free revision for Cambridge Computer Science students.<span class="disc">Independent revision resources, not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</span></footer>
+  </main>
+
+  <footer class="bottom">
+    <p>Independent revision resources, not affiliated with or endorsed by Cambridge University Press &amp; Assessment</p>
+    <button class="reset" type="button" id="resetAll" hidden>Reset all my progress</button>
+  </footer>
+</div>
 
 <script>
-  (function () {
-    const dip = document.getElementById('dip');
-    const weights = [128, 64, 32, 16, 8, 4, 2, 1];
-    const bits = [0, 0, 1, 0, 1, 0, 1, 0];
-    const binEl = document.getElementById('bin'), denEl = document.getElementById('den'),
-          hexEl = document.getElementById('hex'), hintEl = document.getElementById('hint');
-    const hints = {
-      255: 'All eight bits on: 255, the largest number one byte can hold.',
-      0: 'All bits off: 0.',
-      128: 'Only the most significant bit: 128.',
-      1: 'Only the least significant bit: 1.'
-    };
-    function render() {
-      const n = bits.reduce((t, b, i) => t + b * weights[i], 0);
-      binEl.innerHTML = bits.map((b, i) => (i === 4 ? ' ' : '') + (b ? '<i>1</i>' : '0')).join('');
-      denEl.textContent = n;
-      hexEl.textContent = n.toString(16).toUpperCase().padStart(2, '0');
-      hintEl.textContent = hints[n] || 'Each switch is one bit. Up is 1, down is 0. Can you make 255?';
-      dip.querySelectorAll('button').forEach((btn, i) => {
-        btn.setAttribute('aria-pressed', bits[i] ? 'true' : 'false');
-      });
-    }
-    weights.forEach((w, i) => {
-      const wrap = document.createElement('div'); wrap.className = 'bit';
-      const btn = document.createElement('button'); btn.type = 'button';
-      btn.setAttribute('aria-label', 'Bit worth ' + w);
-      btn.addEventListener('click', () => { bits[i] = bits[i] ? 0 : 1; render(); });
-      const lab = document.createElement('span'); lab.textContent = w; lab.setAttribute('aria-hidden', 'true');
-      wrap.append(btn, lab); dip.append(wrap);
+(function () {
+  // ---------- read the resources from the list ----------
+  var courses = [].map.call(document.querySelectorAll('.course'), function (sec) {
+    var items = [].map.call(sec.querySelectorAll('a.res'), function (a) {
+      var parts = a.getAttribute('href').split('/').filter(Boolean);
+      return { a: a, folder: parts[parts.length - 1], ch: +a.dataset.ch, paper: +a.dataset.paper, name: a.textContent.trim() };
     });
-    render();
-  })();
-</script>
+    return { id: sec.dataset.course, name: sec.dataset.name, sec: sec, items: items };
+  });
 
-<script>
-  (function () {
-    var prog = {}; try { prog = JSON.parse(localStorage.getItem('cshub-progress') || '{}') || {}; } catch (e) {}
-    var any = false;
-    document.querySelectorAll('.cprog').forEach(function (el) {
-      var c = el.dataset.course, papers = {}, started = 0, n = 0, h = '';
-      try { papers = JSON.parse(el.dataset.papers); } catch (e) {}
-      Object.keys(papers).forEach(function (t) {
-        var list = papers[t], sum = 0;
-        list.forEach(function (f) { var p = prog[c + '/' + f]; n++; if (p && p.m) { started++; sum += Math.min(100, 100 * p.s / p.m); } });
-        var pct = Math.round(sum / list.length);
-        h += '<div class="prow"><span>' + t + ' progress</span><b>' + pct + '%</b></div><div class="bar" role="progressbar" aria-label="' + t + ' progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + Math.max(pct, 2) + '%"></i></div>';
-      });
-      if (!started) return;
-      any = true;
-      el.innerHTML = h + '<div class="cnt">' + started + ' of ' + n + ' resources started</div>';
-      el.hidden = false;
+  function uniq(arr) { return arr.filter(function (v, i) { return arr.indexOf(v) === i; }); }
+  function papersLine(c) {
+    var chs = uniq(c.items.map(function (r) { return r.ch; })).length;
+    var ps = uniq(c.items.map(function (r) { return r.paper; })).sort(function (a, b) { return a - b; });
+    var run = ps.every(function (p, i) { return i === 0 || p === ps[i - 1] + 1; });
+    var pt = ps.length === 1 ? 'Paper ' + ps[0] : 'Papers ' + (run ? ps[0] + '–' + ps[ps.length - 1] : ps.join(', '));
+    return chs + (chs === 1 ? ' chapter' : ' chapters') + ' · ' + pt;
+  }
+
+  // ---------- saved progress (written by every resource) ----------
+  var prog = {};
+  try { prog = JSON.parse(localStorage.getItem('cshub-progress') || '{}') || {}; } catch (e) {}
+  var total = 0, chapters = 0, started = 0;
+  courses.forEach(function (c) {
+    chapters += uniq(c.items.map(function (r) { return r.ch; })).length;
+    c.items.forEach(function (r) {
+      total++;
+      var p = prog[c.id + '/' + r.folder];
+      r.pct = (p && p.m) ? Math.min(100, Math.round(100 * p.s / p.m)) : null;
+      if (r.pct !== null) started++;
+      // rebuild the row: chapter code, name, and the percentage once started
+      var h = '<span class="ch">CH' + String(r.ch).padStart(2, '0') + '</span><span class="rn"></span>';
+      if (r.pct !== null) h += '<span class="pct">' + r.pct + '%</span><span class="bar" aria-hidden="true"><i style="width:' + r.pct + '%"></i></span>';
+      r.a.innerHTML = h;
+      r.a.querySelector('.rn').textContent = r.name;
+      if (r.pct !== null) r.a.setAttribute('aria-label', r.name + ', ' + r.pct + '% of marks');
     });
-    if (any) document.getElementById('resetWrap').hidden = false;
-    document.getElementById('resetAll').addEventListener('click', function () {
+  });
+
+  var tally = document.getElementById('tally');
+  tally.textContent = 'Free · ' + total + ' resources · ' + chapters + ' chapters';
+  if (started) {
+    tally.innerHTML = '';
+    tally.append('Free · ' + total + ' resources · ' + chapters + ' chapters · ');
+    var b = document.createElement('b'); b.textContent = 'Your progress: ' + started + ' of ' + total + ' started';
+    tally.append(b);
+    var reset = document.getElementById('resetAll');
+    reset.hidden = false;
+    reset.addEventListener('click', function () {
       if (!confirm('Reset all your progress? Saved scores for every course in this browser will be cleared.')) return;
       try { localStorage.clear(); } catch (e) {}
       location.reload();
     });
-  })();
+  }
+
+  // ---------- seeded random, so the specks sit in the same places on every visit ----------
+  var seed = 7;
+  function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+
+  var sky = document.getElementById('sky'), html = '';
+  for (var i = 0; i < 300; i++) {
+    var x = rnd() * 100, y = rnd() * 100;
+    var o = 0.14 + rnd() * 0.4;
+    if (x > 62 && y > 18 && y < 58) o = Math.min(o, 0.18); // keep the headline area crisp
+    var s = rnd() < 0.3 ? 2 : 1, col = rnd() < 0.3 ? '#FBD509' : '#EDEBE5', tw = rnd() < 0.15, d = (rnd() * 5).toFixed(2);
+    html += '<span' + (tw ? ' class="tw"' : '') + ' style="left:' + x.toFixed(2) + '%;top:' + y.toFixed(2) + '%;width:' + s + 'px;height:' + s +
+      'px;background:' + col + ';opacity:' + o.toFixed(2) + ';--o:' + o.toFixed(2) + ';animation-delay:' + d + 's"></span>';
+  }
+  sky.innerHTML = html;
+
+  html = '';
+  for (i = 0; i < 140; i++) {
+    var a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * 44;
+    html += '<span style="left:' + (50 + r * Math.cos(a)).toFixed(2) + '%;top:' + (50 + r * Math.sin(a)).toFixed(2) + '%;opacity:' + (0.1 + rnd() * 0.4).toFixed(2) + '"></span>';
+  }
+  document.getElementById('dust').innerHTML = html;
+
+  // ---------- orbit: one dot per resource, in course order ----------
+  var ring = document.getElementById('ring'), dots = [], k = 0;
+  courses.forEach(function (c) {
+    c.items.forEach(function (r) {
+      var ang = (k++ / total) * Math.PI * 2 - Math.PI / 2;
+      var el = document.createElement('span');
+      el.style.left = (50 + 50 * Math.cos(ang)).toFixed(2) + '%';
+      el.style.top = (50 + 50 * Math.sin(ang)).toFixed(2) + '%';
+      ring.appendChild(el);
+      dots.push({ el: el, course: c.id, done: r.pct !== null });
+    });
+  });
+
+  // ---------- course buttons ----------
+  var tabs = [].slice.call(document.querySelectorAll('.tab'));
+  function pick(id, save) {
+    var c = courses.filter(function (x) { return x.id === id; })[0] || courses[0];
+    courses.forEach(function (x) { x.sec.hidden = x !== c; });
+    tabs.forEach(function (t) { t.setAttribute('aria-pressed', t.dataset.for === c.id ? 'true' : 'false'); });
+    dots.forEach(function (d) {
+      var mine = d.course === c.id;
+      d.el.style.backgroundColor = mine ? '#FBD509' : (started && d.done ? '#EDEBE5' : '#3A3D3A');
+      d.el.style.opacity = (started && mine && !d.done) ? '0.4' : '1';
+    });
+    document.getElementById('oCount').textContent = c.items.length;
+    document.getElementById('oName').textContent = c.name + ' resources';
+    document.getElementById('oPapers').textContent = papersLine(c);
+    if (save) try { localStorage.setItem('cshub-landing-course', c.id); } catch (e) {}
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { pick(t.dataset.for, true); }); });
+  var last = null; try { last = localStorage.getItem('cshub-landing-course'); } catch (e) {}
+  pick(last || 'igcse', false);
+
+  // ---------- 8-bit switch ----------
+  var W = [128, 64, 32, 16, 8, 4, 2, 1], bits = [0, 0, 1, 0, 1, 0, 1, 0];
+  var hints = {
+    255: 'All eight bits on: 255, the largest number one byte can hold.',
+    0: 'All bits off: 0.',
+    128: 'Only the most significant bit: 128.',
+    1: 'Only the least significant bit: 1.'
+  };
+  var box = document.getElementById('bits'), btns = [];
+  W.forEach(function (w, i) {
+    var wrap = document.createElement('div'); wrap.className = 'bit';
+    var bt = document.createElement('button'); bt.type = 'button'; bt.setAttribute('aria-label', 'Bit worth ' + w);
+    bt.addEventListener('click', function () { bits[i] = bits[i] ? 0 : 1; draw(); });
+    var lab = document.createElement('span'); lab.textContent = w; lab.setAttribute('aria-hidden', 'true');
+    wrap.append(bt, lab); box.append(wrap); btns.push(bt);
+  });
+  function draw() {
+    var n = bits.reduce(function (t, b, i) { return t + b * W[i]; }, 0);
+    var hex = n.toString(16).toUpperCase().padStart(2, '0');
+    btns.forEach(function (bt, i) { bt.textContent = bits[i]; bt.setAttribute('aria-pressed', bits[i] ? 'true' : 'false'); });
+    document.getElementById('readout').innerHTML = '<span class="k">const</span> byte = <span class="v">0b' +
+      bits.slice(0, 4).join('') + '_' + bits.slice(4).join('') + '</span><span class="c">; // ' + n + ', 0x' + hex + '</span>';
+    document.getElementById('hint').textContent = hints[n] || 'Each button is one bit. Can you make 255?';
+  }
+  draw();
+})();
 </script>
 </body>
 </html>
