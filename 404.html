@@ -5,52 +5,187 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found – Computer Science Revision Hub</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="https://draper1974.github.io/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="https://draper1974.github.io/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=TASA+Orbiter:wght@400;500;700&display=swap" rel="stylesheet">
+<script>(function(){var m=null;try{m=localStorage.getItem('cshub-mode')}catch(e){}document.documentElement.setAttribute('data-mode',/^(light|dark|disco)$/.test(m||'')?m:'disco')})();</script>
 <style>
-  :root{--page:#DCE5EC;--mask:#2C6BAA;--copper:#F0B866;--silk:#FFFFFF;--silk-dim:#E8F0F8;--ic:#24282B;--pin:#B8C0C2;--led:#FFB21F;
-        --display:'Overpass',Arial,sans-serif;--body:'Overpass',Arial,sans-serif;--mono:'Overpass Mono',monospace}
+  :root{
+    --bg:#080808;
+    --panel:#0E0E0E;
+    --line:#222222;       /* panel borders */
+    --rule:#1C1C1C;       /* page dividers */
+    --outline:#2A2A2A;    /* button outlines */
+    --text:#EDEBE5;
+    --muted:#979D97;
+    --dim:#7E847E;
+    --accent:#FBD509;
+    --accent-hover:#FFE34D;
+    --pink:#FF6B8A;
+    --off:#3A3D3A;        /* orbit dots of the other courses */
+    --font:'TASA Orbiter', Arial, sans-serif;
+  }
   *{box-sizing:border-box}
-  html{background:var(--page)}
-  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;font-family:var(--body);font-size:17px;line-height:1.55;color:var(--silk)}
-  .board{position:relative;width:100%;max-width:760px;background:var(--mask);border-radius:22px;padding:56px 56px 50px;
-         box-shadow:0 0 0 2px #3A7BBD inset,0 18px 40px rgba(0,0,0,.28);
-         background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.06) 1px,transparent 1.5px);background-size:22px 22px}
-  .hole{position:absolute;width:20px;height:20px;border-radius:50%;background:var(--page);box-shadow:0 0 0 5px #C9CFC8}
-  .tl{top:18px;left:18px}.tr{top:18px;right:18px}.bl{bottom:18px;left:18px}.br{bottom:18px;right:18px}
-  .code{font-family:var(--mono);font-weight:600;color:var(--silk-dim);font-size:15px;margin:0 0 6px}
-  h1{font-family:var(--display);font-weight:800;font-size:clamp(32px,5.5vw,48px);line-height:1.05;margin:0 0 14px}
-  p{margin:0 0 26px;color:var(--silk-dim);max-width:34rem}
-  .trace{display:flex;align-items:center;gap:0;margin:0 0 26px}
-  .trace i{display:block;height:6px;width:120px;border-radius:3px;background:var(--copper)}
-  .trace s{display:block;width:90px;border-top:3px dashed rgba(255,255,255,.6)}
-  .trace b{display:block;width:16px;height:16px;border-radius:50%;background:#5A4418;margin-left:10px}
-  .links{display:flex;flex-wrap:wrap;gap:12px}
-  .links a{font-family:var(--display);font-weight:700;font-size:17px;text-decoration:none;color:#fff;background:var(--ic);border-radius:8px;padding:12px 18px;
-           box-shadow:0 6px 0 rgba(0,0,0,.28)}
-  .links a.main{background:var(--copper);color:#1d1408}
-  .links a:hover,.links a:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
-  .links a.main:hover,.links a.main:focus-visible{outline-color:var(--silk)}
-  @media (max-width:520px){.board{padding:52px 24px 44px}}
+  html,body{margin:0;background:var(--bg)}
+  body{color:var(--text);font:400 15px/1.6 var(--font)}
+  a{color:var(--text)}
+  a:hover{color:var(--accent-text)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+  .caps{font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+
+  .shell{position:relative;overflow:hidden;min-height:100vh;display:flex;flex-direction:column}
+  .sky{position:absolute;inset:0;z-index:0;pointer-events:none}
+  .sky span{position:absolute;border-radius:50%}
+  .tw{animation:twinkle 5s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:var(--o)}50%{opacity:.04}}
+
+  .top{position:relative;z-index:1;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;padding:8px 32px;border-bottom:1px solid var(--rule)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.02em}
+  .mark{display:inline-flex;gap:3px}
+  .mark i{width:6px;height:16px;background:var(--accent)}
+  .mark i:nth-child(2){background:var(--text)}
+  .mark i:nth-child(3){background:var(--muted)}
+  a.brand{color:var(--text);text-decoration:none;min-height:44px}
+  /* ===== Colour modes . The tokens above are dark; light and disco redefine them. Disco is what a first-time visitor sees (the script in the head). ===== */
+  :root{--accent-text:var(--accent);--accent-text-hover:var(--accent-hover);--on-accent:#080808;--focus:var(--accent);--fill-edge:var(--accent);
+    --speck-a:#FBD509;--speck-b:#EDEBE5;--dot-on:#FBD509;--dot-done:#EDEBE5;--dot-off:#3A3D3A;--ring:#262626;color-scheme:dark;
+    --d1:#EDEBE5;--d2:#6E746E;--d3:#FBD509;--d4:#979D97;--d5:#50554F}
+  :root[data-mode=light]{color-scheme:light;
+    --bg:#F3F5F4;--panel:#FFFFFF;--panel-2:#E9EDEB;--line:#CFD5D2;--rule:#D8DDDA;--outline:#8B938F;
+    --text:#111417;--muted:#4E5653;--dim:#5C6461;--accent:#FBD509;--accent-hover:#FFE34D;--pink:#B0123F;--off:#C3CAC6;
+    --accent-text:#6B5400;--accent-text-hover:#111417;--focus:#111417;--fill-edge:#111417;
+    --speck-a:#111417;--speck-b:#8B938F;--dot-on:#FBD509;--dot-done:#111417;--dot-off:#C3CAC6;--ring:#B9C1BD;
+    --d1:#111417;--d2:#8B938F;--d3:#FBD509;--d4:#4E5653;--d5:#B4BCB8;--specks:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%23111417'%3E%3Crect x='12' y='30' width='1' height='1' opacity='.45'/%3E%3Crect x='71' y='9' width='2' height='2' opacity='.3'/%3E%3Crect x='133' y='51' width='1' height='1' opacity='.5'/%3E%3Crect x='201' y='22' width='1' height='1' opacity='.35'/%3E%3Crect x='44' y='96' width='1' height='1' opacity='.3'/%3E%3Crect x='170' y='118' width='2' height='2' opacity='.25'/%3E%3Crect x='98' y='147' width='1' height='1' opacity='.45'/%3E%3Crect x='226' y='171' width='1' height='1' opacity='.4'/%3E%3Crect x='19' y='190' width='2' height='2' opacity='.2'/%3E%3Crect x='141' y='214' width='1' height='1' opacity='.35'/%3E%3Crect x='63' y='229' width='1' height='1' opacity='.3'/%3E%3C/g%3E%3Cg fill='%23111417'%3E%3Crect x='112' y='83' width='1' height='1' opacity='.45'/%3E%3Crect x='212' y='77' width='2' height='2' opacity='.25'/%3E%3Crect x='31' y='141' width='1' height='1' opacity='.4'/%3E%3Crect x='183' y='201' width='1' height='1' opacity='.35'/%3E%3C/g%3E%3C/svg%3E")}
+  :root[data-mode=disco]{
+    --bg:#1C0A24;--panel:#270F31;--panel-2:#34163F;--line:#4C255A;--rule:#3B1A47;--outline:#7A4A8A;
+    --text:#FFF4E6;--muted:#CDB4D3;--dim:#B79BBE;--accent:#FBD509;--accent-hover:#FFE34D;--pink:#FF7DB0;--off:#5A3268;
+    --dot-off:#5A3268;--ring:#5A3268;--speck-a:#FBD509;--speck-b:#FF7DB0;
+    --d1:#FF7DB0;--d2:#3ED9C8;--d3:#FF9A4D;--d4:#79B8FF;--d5:#B9E35C}
+
+  /* the switch */
+  .modes{display:flex;border:1px solid var(--outline)}
+  .modes button{min-height:44px;padding:0 14px;border:0;background:transparent;color:var(--muted);cursor:pointer;font:500 11px/1 var(--font);letter-spacing:.12em;text-transform:uppercase}
+  .modes button+button{border-left:1px solid var(--outline)}
+  .modes button:hover{color:var(--text)}
+  .modes button[aria-pressed=true]{background:var(--text);color:var(--bg)}
+  .modes button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+  /* the dance floor: a row of round lights. Lit = 1, unlit = 0, in ASCII:
+     disco spells DISCO; light and dark spell PURECOMPSCI */
+  .floor{height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1760' height='20'%3E%3Cpath fill='%231B1B1B' d='M2.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M42.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M82.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M802.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M842.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M862.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M962.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1002.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1022.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1082.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FBD509' d='M22.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M62.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M582.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M622.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M982.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1042.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1062.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1582.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23EDEBE5' d='M182.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M302.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M762.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M782.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1182.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1622.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23979D97' d='M342.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M822.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M882.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M902.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M922.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M942.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1302.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1342.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3C/svg%3E") 0 0/1760px 20px repeat-x;animation:floor-name 176s steps(88) infinite}
+  :root[data-mode=light] .floor{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1760' height='20'%3E%3Cpath fill='%23DDE2DF' d='M2.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M42.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M82.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M802.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M842.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M862.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M962.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1002.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1022.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1082.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FBD509' stroke='%23111417' d='M23 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M63 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M503 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M583 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M623 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M983 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1043 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1063 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1103 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1463 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1563 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1583 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0'/%3E%3Cpath fill='%23111417' stroke='%23111417' d='M183 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M223 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M263 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M303 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M663 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M763 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M783 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1143 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1183 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1623 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1683 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1743 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0'/%3E%3Cpath fill='%238B938F' stroke='%23111417' d='M343 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M383 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M443 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M823 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M883 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M903 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M923 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M943 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1303 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1343 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1403 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1423 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0'/%3E%3C/svg%3E")}
+  :root[data-mode=disco] .floor{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20'%3E%3Cpath fill='%2334163F' d='M2.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M42.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M62.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M82.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M582.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FF7DB0' d='M22.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%233ED9C8' d='M182.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M302.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FF9A4D' d='M342.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%2379B8FF' d='M502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M622.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23B9E35C' d='M662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M762.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M782.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3C/svg%3E") 0 0/800px 20px repeat-x;animation:floor 80s steps(40) infinite}
+  @keyframes floor{to{background-position-x:-800px}}
+  @keyframes floor-name{to{background-position-x:-1760px}}
+  @media (prefers-reduced-motion:reduce){:root[data-mode] .floor{animation:none}}
+
+  /* the name: the domain leads, the rest is quieter */
+  .brand .name span{font-weight:400;color:var(--muted)}
+  [data-mode=light] .mark i:first-child{outline:1px solid var(--text);outline-offset:-1px}
+  .floor{position:relative;z-index:1;flex:0 0 20px}
+
+  main{position:relative;z-index:1;flex:1 1 auto;width:100%;max-width:1180px;margin:0 auto;padding:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-content:center;align-items:center}
+  h1{grid-column:1/-1;margin:0;font-weight:700;font-size:clamp(44px,10.6vw,132px);line-height:1;letter-spacing:-.045em;text-align:center;text-wrap:balance}
+  .say{margin:0 0 10px;font-weight:700;font-size:clamp(23px,2.6vw,32px);line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
+  .lede{margin:0 0 24px;color:var(--muted);font-size:17px;text-wrap:pretty}
+  .go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .go a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 10px;border:1px solid var(--outline);color:var(--text);text-decoration:none;font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+  .go a:hover{border-color:var(--muted);color:var(--accent-text)}
+  .go .all{grid-column:1/-1;background:var(--accent);border-color:var(--fill-edge);color:var(--on-accent)}
+  .go .all:hover{background:var(--accent-hover);border-color:var(--fill-edge);color:var(--on-accent)}
+
+  .error{border:1px solid var(--line);background:var(--panel)}
+  .error h2{margin:0;padding:14px 18px 0;font-weight:400;color:var(--muted)}
+  .bits{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;padding:12px 18px}
+  .bit{display:flex;flex-direction:column;gap:6px;text-align:center;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .bit i{display:flex;align-items:center;justify-content:center;height:clamp(64px,11vw,132px);border:1px solid var(--outline);background:var(--bg);color:var(--text);font-style:normal;font-size:22px}
+  .bit i.on{background:var(--accent);border-color:var(--fill-edge);color:var(--on-accent)}
+  [data-mode=disco] .bit:nth-child(5n+1) i.on{background:var(--d1);border-color:var(--d1)}
+  [data-mode=disco] .bit:nth-child(5n+2) i.on{background:var(--d2);border-color:var(--d2)}
+  [data-mode=disco] .bit:nth-child(5n+5) i.on{background:var(--d5);border-color:var(--d5)}
+  [data-mode=disco] .bit:nth-child(7) i.on{background:var(--d3);border-color:var(--d3)}
+  .note{margin:0;padding:12px 18px 14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+  .note b{font-weight:500;color:var(--accent-text)}
+
+  @media (max-width:860px){
+    .top{padding:8px 20px}
+    main{grid-template-columns:minmax(0,1fr);padding:28px 20px;gap:24px}
+    h1,.say{text-align:left}
+    .sky{opacity:.55}
+  }
+  @media (max-width:430px){.modes{flex:1 0 100%}.modes button{flex:1;padding:0 6px}.bits{gap:3px;padding:12px}.bit i{font-size:18px}}
+  @media (prefers-reduced-motion:reduce){.tw{animation:none}}
 </style>
 </head>
 <body>
-<main class="board">
-  <span class="hole tl" aria-hidden="true"></span><span class="hole tr" aria-hidden="true"></span>
-  <span class="hole bl" aria-hidden="true"></span><span class="hole br" aria-hidden="true"></span>
-  <p class="code">Error 404</p>
-  <h1>This page isn't on the board</h1>
-  <div class="trace" aria-hidden="true"><i></i><s></s><b></b></div>
-  <p>The link may be old or mistyped. Pick your course to get back to your revision.</p>
-  <div class="links">
-    <a class="main" href="https://draper1974.github.io/">All courses</a>
-    <a href="https://draper1974.github.io/igcse-cs-games/">IGCSE hub</a>
-    <a href="https://draper1974.github.io/as-cs-revision/">AS Level hub</a>
-    <a href="https://draper1974.github.io/alevel-cs-revision/">A Level hub</a>
-  </div>
-</main>
+<div class="shell">
+  <div class="sky" id="sky" aria-hidden="true"></div>
+  <header class="top">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="name">purecompsci <span>hub</span></span></a>
+    <div class="modes" role="group" aria-label="Colour mode"><button type="button" data-m="light">Light</button><button type="button" data-m="dark">Dark</button><button type="button" data-m="disco">Disco</button></div>
+  </header>
+  <div class="floor" aria-hidden="true"></div>
+  <main>
+    <h1>Page not found</h1>
+    <div>
+      <p class="say">The link may be old or mistyped.</p>
+      <p class="lede">Pick your course to get back to your revision.</p>
+      <nav class="go" aria-label="Courses">
+        <a class="all" href="/">All courses</a>
+        <a href="/igcse-cs-games/">IGCSE</a>
+        <a href="/as-cs-revision/">AS Level</a>
+        <a href="/alevel-cs-revision/">A Level</a>
+      </nav>
+    </div>
+    <section class="error" aria-labelledby="er">
+      <h2 class="caps" id="er">Error 404 in binary</h2>
+      <div class="bits" role="img" aria-label="404 in binary is 1 1 0 0 1 0 1 0 0"><span class="bit"><i class=on>1</i><span>256</span></span><span class="bit"><i class=on>1</i><span>128</span></span><span class="bit"><i>0</i><span>64</span></span><span class="bit"><i>0</i><span>32</span></span><span class="bit"><i class=on>1</i><span>16</span></span><span class="bit"><i>0</i><span>8</span></span><span class="bit"><i class=on>1</i><span>4</span></span><span class="bit"><i>0</i><span>2</span></span><span class="bit"><i>0</i><span>1</span></span></div>
+      <p class="note"><b>256 + 128 + 16 + 4 = 404.</b> That takes nine bits, one more than a byte.</p>
+    </section>
+  </main>
+</div>
+<script>
+(function () {
+  // ---------- seeded random, so the specks sit in the same places on every visit ----------
+  var seed = 7;
+  function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+
+  var sky = document.getElementById('sky'), html = '';
+  for (var i = 0; i < 300; i++) {
+    var x = rnd() * 100, y = rnd() * 100;
+    var o = 0.14 + rnd() * 0.4;
+    o = Math.min(o, 0.3);
+    var s = rnd() < 0.3 ? 2 : 1, col = rnd() < 0.3 ? 'var(--speck-a)' : 'var(--speck-b)', tw = rnd() < 0.15, d = (rnd() * 5).toFixed(2);
+    html += '<span' + (tw ? ' class="tw"' : '') + ' style="left:' + x.toFixed(2) + '%;top:' + y.toFixed(2) + '%;width:' + s + 'px;height:' + s +
+      'px;background:' + col + ';opacity:' + o.toFixed(2) + ';--o:' + o.toFixed(2) + ';animation-delay:' + d + 's"></span>';
+  }
+  sky.innerHTML = html;
+})();
+</script>
+<script>
+(function () {
+  // colour modes: Light / Dark / Disco, remembered in this browser (cshub-mode)
+  var root = document.documentElement, M = ['light', 'dark', 'disco'];
+  var all = document.querySelector('.modes'), one = document.querySelector('#cshub-bar .cshub-mode');
+  function saved() { try { var m = localStorage.getItem('cshub-mode'); return M.indexOf(m) < 0 ? 'disco' : m; } catch (e) { return root.getAttribute('data-mode') || 'disco'; } }
+  function show(m) {
+    root.setAttribute('data-mode', m);
+    if (all) [].forEach.call(all.children, function (b) { b.setAttribute('aria-pressed', b.dataset.m === m ? 'true' : 'false'); });
+    if (one) {
+      one.textContent = m;
+      one.setAttribute('aria-label', 'Colour mode: ' + m + '. Change to ' + M[(M.indexOf(m) + 1) % 3]);
+    }
+    window.dispatchEvent(new Event('cshub-mode'));
+  }
+  function pick(m) { try { localStorage.setItem('cshub-mode', m); } catch (e) {} show(m); }
+  if (all) all.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) pick(b.dataset.m); });
+  if (one) one.addEventListener('click', function () { pick(M[(M.indexOf(root.getAttribute('data-mode')) + 1) % 3]); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) show(saved()); });              // back button
+  window.addEventListener('storage', function (e) { if (e.key === 'cshub-mode') show(saved()); });   // changed in another tab
+  show(saved());
+})();
+</script>
 </body>
 </html>
