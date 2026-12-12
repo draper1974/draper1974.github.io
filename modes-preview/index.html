@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview: Computer Science Revision Hub – Cambridge IGCSE, AS and A Level</title>
+<meta name="description" content="Free chapter-by-chapter revision for Cambridge IGCSE 0478 and Cambridge International AS and A Level 9618 Computer Science.">
+<link rel="icon" href="https://draper1974.github.io/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="https://draper1974.github.io/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="https://draper1974.github.io/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=TASA+Orbiter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#080808;
+    --panel:#0E0E0E;
+    --line:#222222;       /* panel borders */
+    --rule:#1C1C1C;       /* page dividers */
+    --outline:#2A2A2A;    /* button outlines */
+    --text:#EDEBE5;
+    --muted:#979D97;
+    --dim:#7E847E;
+    --accent:#FBD509;
+    --accent-hover:#FFE34D;
+    --pink:#FF6B8A;
+    --off:#3A3D3A;        /* orbit dots of the other courses */
+    --font:'TASA Orbiter', Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg)}
+  body{color:var(--text);font:400 15px/1.6 var(--font)}
+  a{color:var(--text)}
+  a:hover{color:var(--accent-text)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+  .caps{font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+
+  .shell{position:relative;overflow:hidden;height:100vh;min-height:520px;display:flex;flex-direction:column}
+  .sky{position:absolute;inset:0;z-index:0;pointer-events:none}
+  .sky span{position:absolute;border-radius:50%}
+  .tw{animation:twinkle 5s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:var(--o)}50%{opacity:.04}}
+
+  /* top bar */
+  .top{position:relative;z-index:1;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:16px 32px;border-bottom:1px solid var(--rule)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.02em}
+  .mark{display:inline-flex;gap:3px}
+  .mark i{width:6px;height:16px;background:var(--accent)}
+  .mark i:nth-child(2){background:var(--text)}
+  .mark i:nth-child(3){background:var(--muted)}
+  .tally{color:var(--muted)}
+  .tally b{font-weight:400;color:var(--text)}
+
+  /* three columns: list | orbit | text */
+  .cols{position:relative;z-index:1;flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,4.4fr) minmax(0,4fr) minmax(0,4fr);gap:32px 40px;padding:20px 32px 18px}
+  .c-text{grid-column:3;grid-row:1;min-height:0;display:flex;flex-direction:column;gap:18px}
+  .c-orbit{grid-column:2;grid-row:1;min-height:0;display:flex;align-items:center;justify-content:center}
+  .c-list{grid-column:1;grid-row:1;min-height:0;display:flex;flex-direction:column}
+
+  h1{margin:0;font-weight:700;font-size:clamp(30px,5.2vh,44px);line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+  .lede{margin:0;color:var(--muted)}
+
+  .tabs{margin-top:auto;display:flex;gap:4px}
+  .tab{flex:1;min-height:44px;padding:0 10px;border:1px solid var(--outline);background:transparent;color:var(--muted);cursor:pointer;font:inherit;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+  .tab:hover{color:var(--text);border-color:var(--muted)}
+  .tab[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
+
+  .switch{border:1px solid var(--line);background:var(--panel)}
+  .switch h2{margin:0;padding:12px 16px 0;font-weight:400;color:var(--muted)}
+  .bits{padding:12px 16px 10px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+  .bit{display:flex;flex-direction:column;gap:6px}
+  .bit button{height:44px;border:1px solid var(--outline);background:var(--bg);color:var(--text);cursor:pointer;font:inherit;font-size:18px;padding:0}
+  .bit button:hover{border-color:var(--muted)}
+  .bit button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .bit span{text-align:center;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .readout{margin:0;padding:10px 16px 0;border-top:1px solid var(--line);font-size:13px}
+  .readout .k{color:var(--pink)}
+  .readout .v{color:var(--accent-text)}
+  .readout .c{color:var(--muted)}
+  .hint{margin:0;padding:2px 16px 12px;font-size:13px;color:var(--muted)}
+
+  /* orbit */
+  .orbit{position:relative;width:min(100%,52vh);aspect-ratio:1/1}
+  .orbit .ring{position:absolute;inset:0;border-radius:50%;border:1px dashed var(--ring)}
+  .orbit .ring.inner{inset:18%;border-color:var(--rule)}
+  .orbit .dust span{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--accent)}
+  .spin{position:absolute;inset:0;animation:spin 120s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .spin span{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--off);transition:background-color .3s ease,opacity .3s ease}
+  .centre{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+  .centre .n{font-weight:700;font-size:clamp(56px,11vh,96px);line-height:1;letter-spacing:-.05em}
+  .centre .caps{letter-spacing:.14em;color:var(--muted)}
+  .centre .caps.dim{color:var(--dim)}
+
+  /* resource list */
+  .panel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--panel)}
+  .course{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+  .course[hidden]{display:none}
+  .course + .course{border-top:1px solid var(--line)}
+  .head{flex:0 0 auto;padding:16px 18px 12px;border-bottom:1px solid var(--line)}
+  .head .code{margin:0;color:var(--accent-text)}
+  .head .desc{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+  .list{flex:1 1 auto;min-height:0;overflow-y:auto;padding:8px 18px;scrollbar-width:thin;scrollbar-color:var(--outline) transparent}
+  .res{position:relative;display:flex;gap:12px;padding:3px 0;font-size:13px;line-height:1.4;text-decoration:none}
+  .res .ch{flex:0 0 46px;color:var(--pink);font-variant-numeric:tabular-nums}
+  .res .rn{flex:1 1 auto;min-width:0}
+  .res:hover .rn,.res:focus-visible .rn{color:var(--accent-text)}
+  .res .pct{flex:0 0 auto;color:var(--muted);font-variant-numeric:tabular-nums}
+  .res .bar{position:absolute;left:58px;right:0;bottom:0;height:2px}
+  .res .bar i{display:block;height:100%;background:var(--accent)}
+  .foot{flex:0 0 auto;padding:12px 18px;border-top:1px solid var(--line)}
+  .foot a{color:var(--accent-text);text-decoration:none}
+  .foot a:hover{color:var(--accent-text-hover)}
+
+  /* footer */
+  .bottom{position:relative;z-index:1;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px 24px;padding:12px 32px;border-top:1px solid var(--rule);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .bottom p{margin:0}
+  .reset{flex:0 0 auto;min-height:32px;padding:0 12px;border:1px solid var(--outline);background:transparent;color:var(--muted);cursor:pointer;font:inherit;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+  .reset:hover{color:var(--text);border-color:var(--muted)}
+  .reset[hidden]{display:none}
+
+  .rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  /* short laptop screens: tighten the right-hand column so the switch clears the footer */
+  @media (min-width:1001px) and (max-height:660px){
+    .c-text{gap:12px}
+    .lede{font-size:14px;line-height:1.5}
+    .bits{padding-top:10px;padding-bottom:8px}
+    .hint{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0}
+    .readout{padding-bottom:10px}
+  }
+  @media (max-width:1000px){
+    .shell{height:auto;min-height:100vh}
+    .top{padding:14px 20px}
+    .cols{grid-template-columns:minmax(0,1fr);padding:24px 20px}
+    .c-text,.c-orbit,.c-list{grid-column:1;grid-row:auto}
+    h1{font-size:36px}
+    .sky{opacity:.55}     /* the text sits over the specks when stacked */
+    .orbit{width:min(100%,360px)}
+    .list{overflow:visible}
+    .bottom{padding:12px 20px;flex-wrap:wrap}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .spin,.rise,.tw{animation:none}
+    .spin span{transition:none}
+  }
+</style>
+<style id="modes">/* ===== Colour modes (mock-up). Dark is the live look, unchanged. ===== */
+:root{--accent-text:var(--accent);--accent-text-hover:var(--accent-hover);--on-accent:#080808;--focus:var(--accent);--fill-edge:var(--accent);
+  --speck-a:#FBD509;--speck-b:#EDEBE5;--dot-on:#FBD509;--dot-done:#EDEBE5;--dot-off:#3A3D3A;--ring:#262626;color-scheme:dark}
+:root[data-mode=light]{color-scheme:light;
+  --bg:#F3F5F4;--panel:#FFFFFF;--panel-2:#E9EDEB;--line:#CFD5D2;--rule:#D8DDDA;--outline:#8B938F;
+  --text:#111417;--muted:#4E5653;--dim:#5C6461;--accent:#FBD509;--accent-hover:#FFE34D;--pink:#B0123F;--off:#C3CAC6;
+  --accent-text:#6B5400;--accent-text-hover:#111417;--focus:#111417;--fill-edge:#111417;
+  --speck-a:#111417;--speck-b:#8B938F;--dot-on:#FBD509;--dot-done:#111417;--dot-off:#C3CAC6;--ring:#B9C1BD;--specks:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%23111417'%3E%3Crect x='12' y='30' width='1' height='1' opacity='.45'/%3E%3Crect x='71' y='9' width='2' height='2' opacity='.3'/%3E%3Crect x='133' y='51' width='1' height='1' opacity='.5'/%3E%3Crect x='201' y='22' width='1' height='1' opacity='.35'/%3E%3Crect x='44' y='96' width='1' height='1' opacity='.3'/%3E%3Crect x='170' y='118' width='2' height='2' opacity='.25'/%3E%3Crect x='98' y='147' width='1' height='1' opacity='.45'/%3E%3Crect x='226' y='171' width='1' height='1' opacity='.4'/%3E%3Crect x='19' y='190' width='2' height='2' opacity='.2'/%3E%3Crect x='141' y='214' width='1' height='1' opacity='.35'/%3E%3Crect x='63' y='229' width='1' height='1' opacity='.3'/%3E%3C/g%3E%3Cg fill='%23111417'%3E%3Crect x='112' y='83' width='1' height='1' opacity='.45'/%3E%3Crect x='212' y='77' width='2' height='2' opacity='.25'/%3E%3Crect x='31' y='141' width='1' height='1' opacity='.4'/%3E%3Crect x='183' y='201' width='1' height='1' opacity='.35'/%3E%3C/g%3E%3C/svg%3E")}
+:root[data-mode=disco]{
+  --bg:#1C0A24;--panel:#270F31;--panel-2:#34163F;--line:#4C255A;--rule:#3B1A47;--outline:#7A4A8A;
+  --text:#FFF4E6;--muted:#CDB4D3;--dim:#B79BBE;--accent:#FBD509;--accent-hover:#FFE34D;--pink:#FF7DB0;--off:#5A3268;
+  --dot-off:#5A3268;--ring:#5A3268;--speck-a:#FBD509;--speck-b:#FF7DB0;
+  --d1:#FF7DB0;--d2:#3ED9C8;--d3:#FF9A4D;--d4:#79B8FF;--d5:#B9E35C}
+
+/* the switch */
+.modes{display:flex;border:1px solid var(--outline)}
+.modes button{min-height:44px;padding:0 14px;border:0;background:transparent;color:var(--muted);cursor:pointer;font:500 11px/1 var(--font,var(--rh-font));letter-spacing:.12em;text-transform:uppercase}
+.modes button+button{border-left:1px solid var(--outline)}
+.modes button:hover{color:var(--text)}
+.modes button[aria-pressed=true]{background:var(--text);color:var(--bg)}
+.modes button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* the dance floor: one row of 40 tiles. Lit = 1, unlit = 0: it spells DISCO in ASCII */
+.floor{display:none}
+:root[data-mode=disco] .floor{display:block;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20'%3E%3Crect width='800' height='20' fill='%231C0A24'/%3E%3Crect x='1' y='1' width='18' height='18' fill='%2334163F'/%3E%3Crect x='21' y='1' width='18' height='18' fill='%23FF7DB0'/%3E%3Crect x='41' y='1' width='18' height='18' fill='%2334163F'/%3E%3Crect x='61' y='1' width='18' height='18' fill='%2334163F'/%3E%3Crect x='81' y='1' width='18' height='18' fill='%2334163F'/%3E%3Crect x='101' y='1' width='18' height='18' fill='%23FF7DB0'/%3E%3Crect x='121' y='1' width='18' height='18' fill='%2334163F'/%3E%3Crect x='141' y='1' width='18' height='18' fill='%2334163F'/%3E%3Crect x='161' y='1' width='18' height='18' fill='%2334163F'/%3E%3Crect x='181' y='1' width='18' height='18' fill='%233ED9C8'/%3E%3Crect x='201' y='1' width='18' height='18' fill='%2334163F'/%3E%3Crect x='221' y='1' width='18' height='18' fill='%2334163F'/%3E%3Crect x='241' y='1' width='18' height='18' fill='%233ED9C8'/%3E%3Crect x='261' y='1' width='18' height='18' fill='%2334163F'/%3E%3Crect x='281' y='1' width='18' height='18' fill='%2334163F'/%3E%3Crect x='301' y='1' width='18' height='18' fill='%233ED9C8'/%3E%3Crect x='321' y='1' width='18' height='18' fill='%2334163F'/%3E%3Crect x='341' y='1' width='18' height='18' fill='%23FF9A4D'/%3E%3Crect x='361' y='1' width='18' height='18' fill='%2334163F'/%3E%3Crect x='381' y='1' width='18' height='18' fill='%23FF9A4D'/%3E%3Crect x='401' y='1' width='18' height='18' fill='%2334163F'/%3E%3Crect x='421' y='1' width='18' height='18' fill='%2334163F'/%3E%3Crect x='441' y='1' width='18' height='18' fill='%23FF9A4D'/%3E%3Crect x='461' y='1' width='18' height='18' fill='%23FF9A4D'/%3E%3Crect x='481' y='1' width='18' height='18' fill='%2334163F'/%3E%3Crect x='501' y='1' width='18' height='18' fill='%2379B8FF'/%3E%3Crect x='521' y='1' width='18' height='18' fill='%2334163F'/%3E%3Crect x='541' y='1' width='18' height='18' fill='%2334163F'/%3E%3Crect x='561' y='1' width='18' height='18' fill='%2334163F'/%3E%3Crect x='581' y='1' width='18' height='18' fill='%2334163F'/%3E%3Crect x='601' y='1' width='18' height='18' fill='%2379B8FF'/%3E%3Crect x='621' y='1' width='18' height='18' fill='%2379B8FF'/%3E%3Crect x='641' y='1' width='18' height='18' fill='%2334163F'/%3E%3Crect x='661' y='1' width='18' height='18' fill='%23B9E35C'/%3E%3Crect x='681' y='1' width='18' height='18' fill='%2334163F'/%3E%3Crect x='701' y='1' width='18' height='18' fill='%2334163F'/%3E%3Crect x='721' y='1' width='18' height='18' fill='%23B9E35C'/%3E%3Crect x='741' y='1' width='18' height='18' fill='%23B9E35C'/%3E%3Crect x='761' y='1' width='18' height='18' fill='%23B9E35C'/%3E%3Crect x='781' y='1' width='18' height='18' fill='%23B9E35C'/%3E%3C/svg%3E") 0 0/800px 20px repeat-x;animation:floor 80s steps(40) infinite}
+@keyframes floor{to{background-position-x:-800px}}
+@media (prefers-reduced-motion:reduce){:root[data-mode=disco] .floor{animation:none}}
+.top{padding-top:8px;padding-bottom:8px}
+.top .right{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+[data-mode=light] .mark i:first-child,[data-mode=light] .bit button[aria-pressed=true]{outline:1px solid var(--text);outline-offset:-1px}
+[data-mode=light] .bit button[aria-pressed=true]:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+[data-mode=light] .spin span{border:1px solid #111417}
+[data-mode=light] .res .bar i{background:#111417}
+[data-mode=light] .orbit .dust span{background:#111417}
+[data-mode=disco] .floor{position:relative;z-index:1;flex:0 0 20px}
+.ball{display:none;position:absolute;inset:15%;width:70%;height:70%}
+[data-mode=disco] .ball{display:block}
+[data-mode=disco] .dust,[data-mode=disco] .ring.inner{display:none}
+.ball .g{animation:glint 6s ease-in-out infinite}
+@keyframes glint{50%{fill-opacity:.35}}
+[data-mode=disco] .centre>*{background:var(--bg);padding:0 12px}
+[data-mode=disco] .centre{gap:0}
+[data-mode=disco] .centre .n{padding:6px 16px 4px}
+[data-mode=disco] .centre .caps{padding:4px 12px}
+[data-mode=disco] .spin span{width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:0}
+[data-mode=disco] .sky .s{border-radius:0}
+[data-mode=disco] .bit:nth-child(5n+1) button[aria-pressed=true]{background:var(--d1);border-color:var(--d1)}
+[data-mode=disco] .bit:nth-child(5n+2) button[aria-pressed=true]{background:var(--d2);border-color:var(--d2)}
+[data-mode=disco] .bit:nth-child(5n+3) button[aria-pressed=true]{background:var(--d3);border-color:var(--d3)}
+[data-mode=disco] .bit:nth-child(5n+4) button[aria-pressed=true]{background:var(--d4);border-color:var(--d4)}
+[data-mode=disco] .bit:nth-child(5n+5) button[aria-pressed=true]{background:var(--d5);border-color:var(--d5)}
+[data-mode=disco] .res:nth-child(5n+1) .ch{color:var(--d1)}[data-mode=disco] .res:nth-child(5n+2) .ch{color:var(--d2)}
+[data-mode=disco] .res:nth-child(5n+3) .ch{color:var(--d3)}[data-mode=disco] .res:nth-child(5n+4) .ch{color:var(--d4)}[data-mode=disco] .res:nth-child(5n+5) .ch{color:var(--d5)}
+@media (prefers-reduced-motion:reduce){.ball .g{animation:none}}
+@media (max-width:700px){.top .right{width:100%;justify-content:space-between;gap:8px}.modes{flex:1}.modes button{flex:1;padding:0 6px}.top .tally{order:2;width:100%}}
+/* short or narrow laptop screens scroll a little rather than run into the footer */
+@media (min-width:1001px){.shell{min-height:var(--minh,640px)}}
+@media (min-width:1001px) and (max-width:1099px){.shell{min-height:calc(var(--minh,640px) + 180px)}}
+</style>
+<meta name="robots" content="noindex">
+<script>(function(){var m=(/mode=(light|dark|disco)/.exec(location.hash)||[])[1];try{if(m)localStorage.setItem('cshub-mode',m);else m=localStorage.getItem('cshub-mode')}catch(e){}
+if(!/^(light|dark|disco)$/.test(m||''))m='dark';document.documentElement.setAttribute('data-mode',m)})();
+</script>
+</head>
+<body>
+<div class="shell">
+  <div class="sky" id="sky" aria-hidden="true"></div>
+
+  <header class="top">
+    <span class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Revision Hub</span>
+    <span class="right"><span class="tally caps" id="tally">Free</span><div class="modes" role="group" aria-label="Colour mode"><button type="button" data-m="light">Light</button><button type="button" data-m="dark">Dark</button><button type="button" data-m="disco">Disco</button></div></span>
+  </header>
+
+<div class="floor" aria-hidden="true"></div>
+  <main class="cols">
+
+    <div class="c-text rise">
+      <h1>Computer Science revision, one chapter at a time.</h1>
+      <p class="lede">Lessons to work through and exam-style questions with full mark points, for every chapter of Cambridge IGCSE, AS and A Level. Your progress is saved in this browser.</p>
+
+      <div class="tabs" role="group" aria-label="Choose a course">
+        <button class="tab" type="button" data-for="igcse" aria-pressed="true">IGCSE</button>
+        <button class="tab" type="button" data-for="as" aria-pressed="false">AS Level</button>
+        <button class="tab" type="button" data-for="alevel" aria-pressed="false">A Level</button>
+      </div>
+
+      <section class="switch" aria-labelledby="sw">
+        <h2 class="caps" id="sw">8-bit switch · flip to make a number</h2>
+        <div class="bits" id="bits" role="group" aria-label="8-bit switch, most significant bit first"></div>
+        <p class="readout" id="readout"></p>
+        <p class="hint" id="hint" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <div class="c-orbit" aria-hidden="true">
+      <div class="orbit">
+        <div class="ring"></div>
+        <div class="ring inner"></div>
+        <div class="dust" id="dust"></div><svg class="ball" viewBox="0 0 200 200" aria-hidden="true"><rect x="92.0" y="2.6" width="0.6" height="1.3" style="fill:var(--d5);fill-opacity:0.39"/><rect x="93.8" y="2.6" width="0.9" height="1.3" style="fill:var(--d4);fill-opacity:0.59"/><rect x="95.8" y="2.6" width="1.1" height="1.3" style="fill:var(--d5);fill-opacity:0.39"/><rect x="98.2" y="2.6" width="1.2" height="1.3" style="fill:var(--d5);fill-opacity:0.25"/><rect x="100.6" y="2.6" width="1.2" height="1.3" style="fill:var(--d5);fill-opacity:0.40"/><rect x="103.0" y="2.6" width="1.1" height="1.3" style="fill:var(--d1);fill-opacity:0.56"/><rect x="105.4" y="2.6" width="0.9" height="1.3" style="fill:var(--d2);fill-opacity:0.38"/><rect x="107.4" y="2.6" width="0.6" height="1.3" style="fill:var(--d1);fill-opacity:0.21"/><rect x="69.0" y="5.1" width="1.2" height="6.0" style="fill:var(--d4);fill-opacity:0.46"/><rect x="71.4" y="5.1" width="2.7" height="6.0" style="fill:var(--d5);fill-opacity:1.00;animation-delay:-3.9s" class="g"/><rect x="75.3" y="5.1" width="3.9" height="6.0" style="fill:var(--d5);fill-opacity:0.47"/><rect x="80.4" y="5.1" width="4.9" height="6.0" style="fill:var(--d1);fill-opacity:0.19"/><rect x="86.6" y="5.1" width="5.6" height="6.0" style="fill:var(--d2);fill-opacity:0.26"/><rect x="93.4" y="5.1" width="6.0" height="6.0" style="fill:var(--d4);fill-opacity:0.46"/><rect x="100.6" y="5.1" width="6.0" height="6.0" style="fill:var(--d5);fill-opacity:0.32"/><rect x="107.8" y="5.1" width="5.6" height="6.0" style="fill:var(--d5);fill-opacity:0.58"/><rect x="114.6" y="5.1" width="4.9" height="6.0" style="fill:var(--d3);fill-opacity:0.28"/><rect x="120.8" y="5.1" width="3.9" height="6.0" style="fill:var(--d1);fill-opacity:0.41"/><rect x="125.9" y="5.1" width="2.7" height="6.0" style="fill:var(--d3);fill-opacity:0.39"/><rect x="129.8" y="5.1" width="1.2" height="6.0" style="fill:var(--d5);fill-opacity:0.36"/><rect x="49.8" y="12.3" width="2.7" height="10.5" style="fill:var(--d1);fill-opacity:1.00;animation-delay:-4.2s" class="g"/><rect x="53.6" y="12.3" width="5.0" height="10.5" style="fill:var(--d2);fill-opacity:0.32"/><rect x="59.8" y="12.3" width="7.1" height="10.5" style="fill:var(--d1);fill-opacity:0.42"/><rect x="68.1" y="12.3" width="8.7" height="10.5" style="fill:var(--d1);fill-opacity:0.20"/><rect x="78.0" y="12.3" width="9.8" height="10.5" style="fill:var(--d3);fill-opacity:0.36"/><rect x="89.0" y="12.3" width="10.4" height="10.5" style="fill:var(--d1);fill-opacity:0.35"/><rect x="100.6" y="12.3" width="10.4" height="10.5" style="fill:var(--d1);fill-opacity:0.58"/><rect x="112.2" y="12.3" width="9.8" height="10.5" style="fill:var(--d1);fill-opacity:0.27"/><rect x="123.2" y="12.3" width="8.7" height="10.5" style="fill:var(--d4);fill-opacity:0.39"/><rect x="133.1" y="12.3" width="7.1" height="10.5" style="fill:var(--d5);fill-opacity:0.37"/><rect x="141.4" y="12.3" width="5.0" height="10.5" style="fill:var(--d3);fill-opacity:0.47"/><rect x="147.6" y="12.3" width="2.7" height="10.5" style="fill:var(--d3);fill-opacity:0.33"/><rect x="31.3" y="24.0" width="0.6" height="14.3" style="fill:var(--d4);fill-opacity:0.33"/><rect x="33.0" y="24.0" width="3.9" height="14.3" style="fill:var(--d1);fill-opacity:0.54"/><rect x="38.2" y="24.0" width="7.1" height="14.3" style="fill:var(--d1);fill-opacity:0.23"/><rect x="46.4" y="24.0" width="9.8" height="14.3" style="fill:var(--d4);fill-opacity:0.17"/><rect x="57.4" y="24.0" width="11.9" height="14.3" style="fill:var(--d2);fill-opacity:0.56"/><rect x="70.5" y="24.0" width="13.4" height="14.3" style="fill:var(--d2);fill-opacity:0.50"/><rect x="85.2" y="24.0" width="14.2" height="14.3" style="fill:var(--d2);fill-opacity:0.38"/><rect x="100.6" y="24.0" width="14.2" height="14.3" style="fill:var(--d2);fill-opacity:1.00;animation-delay:-2.5s" class="g"/><rect x="116.0" y="24.0" width="13.4" height="14.3" style="fill:var(--d4);fill-opacity:0.35"/><rect x="130.7" y="24.0" width="11.9" height="14.3" style="fill:var(--d2);fill-opacity:0.37"/><rect x="143.8" y="24.0" width="9.8" height="14.3" style="fill:var(--d5);fill-opacity:0.16"/><rect x="154.8" y="24.0" width="7.1" height="14.3" style="fill:var(--d1);fill-opacity:0.31"/><rect x="163.0" y="24.0" width="3.9" height="14.3" style="fill:var(--d4);fill-opacity:0.27"/><rect x="168.2" y="24.0" width="0.6" height="14.3" style="fill:var(--d5);fill-opacity:1.00;animation-delay:-3.9s" class="g"/><rect x="17.6" y="39.5" width="0.9" height="17.4" style="fill:var(--d2);fill-opacity:0.21"/><rect x="19.7" y="39.5" width="4.9" height="17.4" style="fill:var(--d3);fill-opacity:0.27"/><rect x="25.8" y="39.5" width="8.7" height="17.4" style="fill:var(--d5);fill-opacity:0.16"/><rect x="35.7" y="39.5" width="11.9" height="17.4" style="fill:var(--d3);fill-opacity:0.32"/><rect x="48.9" y="39.5" width="14.5" height="17.4" style="fill:var(--d1);fill-opacity:0.35"/><rect x="64.6" y="39.5" width="16.3" height="17.4" style="fill:var(--d5);fill-opacity:0.21"/><rect x="82.1" y="39.5" width="17.3" height="17.4" style="fill:var(--d1);fill-opacity:0.48"/><rect x="100.6" y="39.5" width="17.3" height="17.4" style="fill:var(--d3);fill-opacity:0.46"/><rect x="119.1" y="39.5" width="16.3" height="17.4" style="fill:var(--d2);fill-opacity:0.47"/><rect x="136.6" y="39.5" width="14.5" height="17.4" style="fill:var(--d4);fill-opacity:1.00;animation-delay:-5.0s" class="g"/><rect x="152.3" y="39.5" width="11.9" height="17.4" style="fill:var(--d4);fill-opacity:0.23"/><rect x="165.5" y="39.5" width="8.7" height="17.4" style="fill:var(--d2);fill-opacity:0.25"/><rect x="175.4" y="39.5" width="4.9" height="17.4" style="fill:var(--d2);fill-opacity:0.32"/><rect x="181.5" y="39.5" width="0.9" height="17.4" style="fill:var(--d2);fill-opacity:0.57"/><rect x="8.1" y="58.1" width="1.1" height="19.5" style="fill:var(--d2);fill-opacity:0.52"/><rect x="10.4" y="58.1" width="5.6" height="19.5" style="fill:var(--d5);fill-opacity:0.53"/><rect x="17.3" y="58.1" width="9.8" height="19.5" style="fill:var(--d4);fill-opacity:0.26"/><rect x="28.3" y="58.1" width="13.4" height="19.5" style="fill:var(--d5);fill-opacity:1.00;animation-delay:-0.5s" class="g"/><rect x="42.9" y="58.1" width="16.3" height="19.5" style="fill:var(--d1);fill-opacity:0.18"/><rect x="60.5" y="58.1" width="18.4" height="19.5" style="fill:var(--d3);fill-opacity:0.18"/><rect x="80.0" y="58.1" width="19.4" height="19.5" style="fill:var(--d4);fill-opacity:0.28"/><rect x="100.6" y="58.1" width="19.4" height="19.5" style="fill:var(--d5);fill-opacity:0.29"/><rect x="121.2" y="58.1" width="18.4" height="19.5" style="fill:var(--d5);fill-opacity:0.41"/><rect x="140.7" y="58.1" width="16.3" height="19.5" style="fill:var(--d1);fill-opacity:0.25"/><rect x="158.3" y="58.1" width="13.4" height="19.5" style="fill:var(--d4);fill-opacity:0.22"/><rect x="172.9" y="58.1" width="9.8" height="19.5" style="fill:var(--d5);fill-opacity:0.44"/><rect x="183.9" y="58.1" width="5.6" height="19.5" style="fill:var(--d3);fill-opacity:0.47"/><rect x="190.8" y="58.1" width="1.1" height="19.5" style="fill:var(--d2);fill-opacity:0.27"/><rect x="3.2" y="78.8" width="1.2" height="20.6" style="fill:var(--d1);fill-opacity:0.53"/><rect x="5.7" y="78.8" width="6.0" height="20.6" style="fill:var(--d4);fill-opacity:0.29"/><rect x="12.9" y="78.8" width="10.4" height="20.6" style="fill:var(--d1);fill-opacity:0.28"/><rect x="24.5" y="78.8" width="14.2" height="20.6" style="fill:var(--d3);fill-opacity:0.25"/><rect x="39.9" y="78.8" width="17.3" height="20.6" style="fill:var(--d2);fill-opacity:0.43"/><rect x="58.3" y="78.8" width="19.4" height="20.6" style="fill:var(--d2);fill-opacity:0.21"/><rect x="78.9" y="78.8" width="20.5" height="20.6" style="fill:var(--d3);fill-opacity:1.00;animation-delay:-3.9s" class="g"/><rect x="100.6" y="78.8" width="20.5" height="20.6" style="fill:var(--d5);fill-opacity:0.51"/><rect x="122.3" y="78.8" width="19.4" height="20.6" style="fill:var(--d5);fill-opacity:1.00;animation-delay:-0.2s" class="g"/><rect x="142.9" y="78.8" width="17.3" height="20.6" style="fill:var(--d3);fill-opacity:0.17"/><rect x="161.3" y="78.8" width="14.2" height="20.6" style="fill:var(--d1);fill-opacity:0.51"/><rect x="176.7" y="78.8" width="10.4" height="20.6" style="fill:var(--d1);fill-opacity:0.17"/><rect x="188.3" y="78.8" width="6.0" height="20.6" style="fill:var(--d3);fill-opacity:0.40"/><rect x="195.5" y="78.8" width="1.2" height="20.6" style="fill:var(--d1);fill-opacity:0.32"/><rect x="3.2" y="100.6" width="1.2" height="20.6" style="fill:var(--d5);fill-opacity:0.20"/><rect x="5.7" y="100.6" width="6.0" height="20.6" style="fill:var(--d1);fill-opacity:0.34"/><rect x="12.9" y="100.6" width="10.4" height="20.6" style="fill:var(--d2);fill-opacity:1.00;animation-delay:-4.8s" class="g"/><rect x="24.5" y="100.6" width="14.2" height="20.6" style="fill:var(--d3);fill-opacity:1.00;animation-delay:-0.5s" class="g"/><rect x="39.9" y="100.6" width="17.3" height="20.6" style="fill:var(--d1);fill-opacity:0.40"/><rect x="58.3" y="100.6" width="19.4" height="20.6" style="fill:var(--d4);fill-opacity:1.00;animation-delay:-5.7s" class="g"/><rect x="78.9" y="100.6" width="20.5" height="20.6" style="fill:var(--d4);fill-opacity:0.18"/><rect x="100.6" y="100.6" width="20.5" height="20.6" style="fill:var(--d5);fill-opacity:0.45"/><rect x="122.3" y="100.6" width="19.4" height="20.6" style="fill:var(--d4);fill-opacity:0.49"/><rect x="142.9" y="100.6" width="17.3" height="20.6" style="fill:var(--d5);fill-opacity:0.45"/><rect x="161.3" y="100.6" width="14.2" height="20.6" style="fill:var(--d1);fill-opacity:0.20"/><rect x="176.7" y="100.6" width="10.4" height="20.6" style="fill:var(--d3);fill-opacity:0.48"/><rect x="188.3" y="100.6" width="6.0" height="20.6" style="fill:var(--d3);fill-opacity:1.00;animation-delay:-2.3s" class="g"/><rect x="195.5" y="100.6" width="1.2" height="20.6" style="fill:var(--d5);fill-opacity:0.53"/><rect x="8.1" y="122.4" width="1.1" height="19.5" style="fill:var(--d4);fill-opacity:0.39"/><rect x="10.4" y="122.4" width="5.6" height="19.5" style="fill:var(--d1);fill-opacity:0.58"/><rect x="17.3" y="122.4" width="9.8" height="19.5" style="fill:var(--d5);fill-opacity:0.42"/><rect x="28.3" y="122.4" width="13.4" height="19.5" style="fill:var(--d5);fill-opacity:0.17"/><rect x="42.9" y="122.4" width="16.3" height="19.5" style="fill:var(--d1);fill-opacity:0.20"/><rect x="60.5" y="122.4" width="18.4" height="19.5" style="fill:var(--d1);fill-opacity:0.28"/><rect x="80.0" y="122.4" width="19.4" height="19.5" style="fill:var(--d5);fill-opacity:0.41"/><rect x="100.6" y="122.4" width="19.4" height="19.5" style="fill:var(--d4);fill-opacity:0.49"/><rect x="121.2" y="122.4" width="18.4" height="19.5" style="fill:var(--d1);fill-opacity:0.29"/><rect x="140.7" y="122.4" width="16.3" height="19.5" style="fill:var(--d2);fill-opacity:0.34"/><rect x="158.3" y="122.4" width="13.4" height="19.5" style="fill:var(--d2);fill-opacity:0.50"/><rect x="172.9" y="122.4" width="9.8" height="19.5" style="fill:var(--d3);fill-opacity:0.42"/><rect x="183.9" y="122.4" width="5.6" height="19.5" style="fill:var(--d4);fill-opacity:0.49"/><rect x="190.8" y="122.4" width="1.1" height="19.5" style="fill:var(--d2);fill-opacity:0.41"/><rect x="17.6" y="143.1" width="0.9" height="17.4" style="fill:var(--d3);fill-opacity:0.32"/><rect x="19.7" y="143.1" width="4.9" height="17.4" style="fill:var(--d4);fill-opacity:0.26"/><rect x="25.8" y="143.1" width="8.7" height="17.4" style="fill:var(--d2);fill-opacity:0.56"/><rect x="35.7" y="143.1" width="11.9" height="17.4" style="fill:var(--d4);fill-opacity:1.00;animation-delay:-1.3s" class="g"/><rect x="48.9" y="143.1" width="14.5" height="17.4" style="fill:var(--d2);fill-opacity:1.00;animation-delay:-0.8s" class="g"/><rect x="64.6" y="143.1" width="16.3" height="17.4" style="fill:var(--d1);fill-opacity:0.41"/><rect x="82.1" y="143.1" width="17.3" height="17.4" style="fill:var(--d3);fill-opacity:0.52"/><rect x="100.6" y="143.1" width="17.3" height="17.4" style="fill:var(--d1);fill-opacity:0.57"/><rect x="119.1" y="143.1" width="16.3" height="17.4" style="fill:var(--d3);fill-opacity:0.39"/><rect x="136.6" y="143.1" width="14.5" height="17.4" style="fill:var(--d4);fill-opacity:1.00;animation-delay:-2.3s" class="g"/><rect x="152.3" y="143.1" width="11.9" height="17.4" style="fill:var(--d3);fill-opacity:0.42"/><rect x="165.5" y="143.1" width="8.7" height="17.4" style="fill:var(--d5);fill-opacity:0.52"/><rect x="175.4" y="143.1" width="4.9" height="17.4" style="fill:var(--d1);fill-opacity:0.39"/><rect x="181.5" y="143.1" width="0.9" height="17.4" style="fill:var(--d3);fill-opacity:0.57"/><rect x="31.3" y="161.7" width="0.6" height="14.3" style="fill:var(--d1);fill-opacity:1.00;animation-delay:-4.1s" class="g"/><rect x="33.0" y="161.7" width="3.9" height="14.3" style="fill:var(--d3);fill-opacity:0.30"/><rect x="38.2" y="161.7" width="7.1" height="14.3" style="fill:var(--d5);fill-opacity:0.31"/><rect x="46.4" y="161.7" width="9.8" height="14.3" style="fill:var(--d2);fill-opacity:0.17"/><rect x="57.4" y="161.7" width="11.9" height="14.3" style="fill:var(--d2);fill-opacity:0.36"/><rect x="70.5" y="161.7" width="13.4" height="14.3" style="fill:var(--d3);fill-opacity:0.17"/><rect x="85.2" y="161.7" width="14.2" height="14.3" style="fill:var(--d2);fill-opacity:0.28"/><rect x="100.6" y="161.7" width="14.2" height="14.3" style="fill:var(--d1);fill-opacity:0.56"/><rect x="116.0" y="161.7" width="13.4" height="14.3" style="fill:var(--d5);fill-opacity:0.38"/><rect x="130.7" y="161.7" width="11.9" height="14.3" style="fill:var(--d3);fill-opacity:0.49"/><rect x="143.8" y="161.7" width="9.8" height="14.3" style="fill:var(--d2);fill-opacity:1.00;animation-delay:-1.2s" class="g"/><rect x="154.8" y="161.7" width="7.1" height="14.3" style="fill:var(--d2);fill-opacity:0.40"/><rect x="163.0" y="161.7" width="3.9" height="14.3" style="fill:var(--d4);fill-opacity:0.52"/><rect x="168.2" y="161.7" width="0.6" height="14.3" style="fill:var(--d1);fill-opacity:0.43"/><rect x="49.8" y="177.2" width="2.7" height="10.5" style="fill:var(--d3);fill-opacity:0.25"/><rect x="53.6" y="177.2" width="5.0" height="10.5" style="fill:var(--d5);fill-opacity:0.55"/><rect x="59.8" y="177.2" width="7.1" height="10.5" style="fill:var(--d5);fill-opacity:0.51"/><rect x="68.1" y="177.2" width="8.7" height="10.5" style="fill:var(--d2);fill-opacity:0.41"/><rect x="78.0" y="177.2" width="9.8" height="10.5" style="fill:var(--d2);fill-opacity:0.36"/><rect x="89.0" y="177.2" width="10.4" height="10.5" style="fill:var(--d4);fill-opacity:0.20"/><rect x="100.6" y="177.2" width="10.4" height="10.5" style="fill:var(--d4);fill-opacity:0.22"/><rect x="112.2" y="177.2" width="9.8" height="10.5" style="fill:var(--d1);fill-opacity:0.26"/><rect x="123.2" y="177.2" width="8.7" height="10.5" style="fill:var(--d5);fill-opacity:0.35"/><rect x="133.1" y="177.2" width="7.1" height="10.5" style="fill:var(--d5);fill-opacity:0.49"/><rect x="141.4" y="177.2" width="5.0" height="10.5" style="fill:var(--d3);fill-opacity:0.56"/><rect x="147.6" y="177.2" width="2.7" height="10.5" style="fill:var(--d2);fill-opacity:0.39"/><rect x="69.0" y="188.9" width="1.2" height="6.0" style="fill:var(--d1);fill-opacity:0.21"/><rect x="71.4" y="188.9" width="2.7" height="6.0" style="fill:var(--d4);fill-opacity:0.27"/><rect x="75.3" y="188.9" width="3.9" height="6.0" style="fill:var(--d3);fill-opacity:1.00;animation-delay:-3.2s" class="g"/><rect x="80.4" y="188.9" width="4.9" height="6.0" style="fill:var(--d3);fill-opacity:0.56"/><rect x="86.6" y="188.9" width="5.6" height="6.0" style="fill:var(--d1);fill-opacity:0.29"/><rect x="93.4" y="188.9" width="6.0" height="6.0" style="fill:var(--d1);fill-opacity:0.33"/><rect x="100.6" y="188.9" width="6.0" height="6.0" style="fill:var(--d3);fill-opacity:0.18"/><rect x="107.8" y="188.9" width="5.6" height="6.0" style="fill:var(--d3);fill-opacity:0.44"/><rect x="114.6" y="188.9" width="4.9" height="6.0" style="fill:var(--d1);fill-opacity:0.40"/><rect x="120.8" y="188.9" width="3.9" height="6.0" style="fill:var(--d1);fill-opacity:0.27"/><rect x="125.9" y="188.9" width="2.7" height="6.0" style="fill:var(--d1);fill-opacity:0.37"/><rect x="129.8" y="188.9" width="1.2" height="6.0" style="fill:var(--d3);fill-opacity:0.25"/><rect x="92.0" y="196.1" width="0.6" height="1.3" style="fill:var(--d2);fill-opacity:0.50"/><rect x="93.8" y="196.1" width="0.9" height="1.3" style="fill:var(--d5);fill-opacity:0.40"/><rect x="95.8" y="196.1" width="1.1" height="1.3" style="fill:var(--d5);fill-opacity:1.00;animation-delay:-5.0s" class="g"/><rect x="98.2" y="196.1" width="1.2" height="1.3" style="fill:var(--d4);fill-opacity:0.50"/><rect x="100.6" y="196.1" width="1.2" height="1.3" style="fill:var(--d1);fill-opacity:0.45"/><rect x="103.0" y="196.1" width="1.1" height="1.3" style="fill:var(--d4);fill-opacity:0.54"/><rect x="105.4" y="196.1" width="0.9" height="1.3" style="fill:var(--d3);fill-opacity:0.42"/><rect x="107.4" y="196.1" width="0.6" height="1.3" style="fill:var(--d5);fill-opacity:0.58"/></svg>
+        <div class="spin" id="ring"></div>
+        <div class="centre">
+          <span class="n" id="oCount"></span>
+          <span class="caps" id="oName"></span>
+          <span class="caps dim" id="oPapers"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="c-list">
+      <div class="panel">
+<!--
+  THE RESOURCE LIST is the single source of truth for this page.
+  To add a resource, add one <a class="res"> line in its course, in course order:
+    href = /<repo>/<folder>/   data-ch = chapter number   data-paper = paper number
+  The counts, chapter codes, orbit, chapter/paper lines and top bar are all worked out from these lines.
+  They are plain HTML (not built by the script) so the standard link check finds every one.
+-->
+        <section class="course" id="c-igcse" data-course="igcse" data-name="IGCSE" aria-label="IGCSE resources">
+          <div class="head">
+            <p class="code caps">Cambridge IGCSE · 0478</p>
+            <p class="desc">Data representation to Boolean logic, taught step by step and tested with exam-style questions.</p>
+          </div>
+          <div class="list">
+            <a class="res" href="binary-loom.html" data-folder="ch1-binary-loom" data-ch="1" data-paper="1">The Binary Loom</a>
+            <a class="res" href="https://draper1974.github.io/igcse-cs-games/ch2-packet-post/" data-ch="2" data-paper="1">Packet Post</a>
+            <a class="res" href="https://draper1974.github.io/igcse-cs-games/ch3-repair-bench/" data-ch="3" data-paper="1">The Repair Bench</a>
+            <a class="res" href="https://draper1974.github.io/igcse-cs-games/ch4-software-symphony/" data-ch="4" data-paper="1">Software Symphony</a>
+            <a class="res" href="https://draper1974.github.io/igcse-cs-games/ch5-citadel-of-the-web/" data-ch="5" data-paper="1">Citadel of the Web</a>
+            <a class="res" href="https://draper1974.github.io/igcse-cs-games/ch6-red-planet-outpost/" data-ch="6" data-paper="1">Red Planet Outpost</a>
+            <a class="res" href="https://draper1974.github.io/igcse-cs-games/ch7-drawing-office/" data-ch="7" data-paper="2">The Drawing Office</a>
+            <a class="res" href="https://draper1974.github.io/igcse-cs-games/ch7-signal-box/" data-ch="7" data-paper="2">The Signal Box</a>
+            <a class="res" href="https://draper1974.github.io/igcse-cs-games/ch7-code-factory/" data-ch="7" data-paper="2">Code Factory</a>
+            <a class="res" href="https://draper1974.github.io/igcse-cs-games/ch8-byte-arcade/" data-ch="8" data-paper="2">Byte Arcade</a>
+            <a class="res" href="https://draper1974.github.io/igcse-cs-games/ch8-track-day/" data-ch="8" data-paper="2">Track Day</a>
+            <a class="res" href="https://draper1974.github.io/igcse-cs-games/ch8-port-of-arrays/" data-ch="8" data-paper="2">Port of Arrays</a>
+            <a class="res" href="https://draper1974.github.io/igcse-cs-games/ch8-code-kitchen/" data-ch="8" data-paper="2">The Code Kitchen</a>
+            <a class="res" href="https://draper1974.github.io/igcse-cs-games/ch8-summit-push/" data-ch="8" data-paper="2">Summit Push</a>
+            <a class="res" href="https://draper1974.github.io/igcse-cs-games/ch9-data-detective/" data-ch="9" data-paper="2">Data Detective</a>
+            <a class="res" href="https://draper1974.github.io/igcse-cs-games/ch10-logic-gate-quest/" data-ch="10" data-paper="2">Logic Gate Quest</a>
+          </div>
+          <div class="foot caps"><a class="card" href="hub.html">Open the IGCSE hub ›</a></div>
+        </section>
+
+        <section class="course" id="c-as" data-course="as" data-name="AS Level" aria-label="AS Level resources">
+          <div class="head">
+            <p class="code caps">Cambridge International AS · 9618</p>
+            <p class="desc">Information representation to software development, with real SQL you can run in The Dig Site.</p>
+          </div>
+          <div class="list">
+            <a class="res" href="https://draper1974.github.io/as-cs-revision/ch1-deep-space-relay/" data-ch="1" data-paper="1">Deep Space Relay</a>
+            <a class="res" href="https://draper1974.github.io/as-cs-revision/ch2-skyport/" data-ch="2" data-paper="1">Skyport</a>
+            <a class="res" href="https://draper1974.github.io/as-cs-revision/ch3-automaton-workshop/" data-ch="3" data-paper="1">The Automaton Workshop</a>
+            <a class="res" href="https://draper1974.github.io/as-cs-revision/ch4-deep-dive-command/" data-ch="4" data-paper="1">Deep Dive Command</a>
+            <a class="res" href="https://draper1974.github.io/as-cs-revision/ch5-grand-hotel/" data-ch="5" data-paper="1">The Grand Hotel</a>
+            <a class="res" href="https://draper1974.github.io/as-cs-revision/ch6-museum-after-dark/" data-ch="6" data-paper="1">Museum After Dark</a>
+            <a class="res" href="https://draper1974.github.io/as-cs-revision/ch7-tech-tribunal/" data-ch="7" data-paper="1">The Tech Tribunal</a>
+            <a class="res" href="https://draper1974.github.io/as-cs-revision/ch8-dig-site/" data-ch="8" data-paper="1">The Dig Site</a>
+            <a class="res" href="https://draper1974.github.io/as-cs-revision/ch9-clockwork-workshop/" data-ch="9" data-paper="2">Clockwork Workshop</a>
+            <a class="res" href="https://draper1974.github.io/as-cs-revision/ch10-night-market/" data-ch="10" data-paper="2">The Night Market</a>
+            <a class="res" href="https://draper1974.github.io/as-cs-revision/ch10-railway-depot/" data-ch="10" data-paper="2">The Railway Depot</a>
+            <a class="res" href="https://draper1974.github.io/as-cs-revision/ch11-shipyard/" data-ch="11" data-paper="2">The Shipyard</a>
+            <a class="res" href="https://draper1974.github.io/as-cs-revision/ch12-theme-park/" data-ch="12" data-paper="2">The Theme Park</a>
+          </div>
+          <div class="foot caps"><a class="card" href="https://draper1974.github.io/as-cs-revision/">Open the AS Level hub ›</a></div>
+        </section>
+
+        <section class="course" id="c-alevel" data-course="alevel" data-name="A Level" aria-label="A Level resources">
+          <div class="head">
+            <p class="code caps">Cambridge International A Level · 9618</p>
+            <p class="desc">Chapters 13 to 18 and 20.1. Chapter 19 and Chapter 20.2 are on the way.</p>
+          </div>
+          <div class="list">
+            <a class="res" href="https://draper1974.github.io/alevel-cs-revision/ch13-bit-vault/" data-ch="13" data-paper="3">Bit Vault</a>
+            <a class="res" href="https://draper1974.github.io/alevel-cs-revision/ch14-packet-run/" data-ch="14" data-paper="3">Packet Run</a>
+            <a class="res" href="https://draper1974.github.io/alevel-cs-revision/ch15-chip-builder/" data-ch="15" data-paper="3">Chip Builder</a>
+            <a class="res" href="https://draper1974.github.io/alevel-cs-revision/ch16-control-room/" data-ch="16" data-paper="3">The Control Room</a>
+            <a class="res" href="https://draper1974.github.io/alevel-cs-revision/ch16-page-fault/" data-ch="16" data-paper="3">Page Fault</a>
+            <a class="res" href="https://draper1974.github.io/alevel-cs-revision/ch16-compiler/" data-ch="16" data-paper="3">The Compiler</a>
+            <a class="res" href="https://draper1974.github.io/alevel-cs-revision/ch17-courier/" data-ch="17" data-paper="3">The Courier</a>
+            <a class="res" href="https://draper1974.github.io/alevel-cs-revision/ch17-whose-key/" data-ch="17" data-paper="3">Whose Key?</a>
+            <a class="res" href="https://draper1974.github.io/alevel-cs-revision/ch17-be-eve/" data-ch="17" data-paper="3">Be Eve</a>
+            <a class="res" href="https://draper1974.github.io/alevel-cs-revision/ch18-machine-minds/" data-ch="18" data-paper="3">Machine Minds</a>
+            <a class="res" href="https://draper1974.github.io/alevel-cs-revision/ch20-class-act/" data-ch="20" data-paper="4">Class Act</a>
+            <a class="res" href="https://draper1974.github.io/alevel-cs-revision/ch20-object-factory/" data-ch="20" data-paper="4">Object Factory</a>
+            <a class="res" href="https://draper1974.github.io/alevel-cs-revision/ch20-machine-room/" data-ch="20" data-paper="4">The Machine Room</a>
+            <a class="res" href="https://draper1974.github.io/alevel-cs-revision/ch20-case-closed/" data-ch="20" data-paper="4">Case Closed</a>
+          </div>
+          <div class="foot caps"><a class="card" href="https://draper1974.github.io/alevel-cs-revision/">Open the A Level hub ›</a></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bottom">
+    <p>Independent revision resources, not affiliated with or endorsed by Cambridge University Press &amp; Assessment</p>
+    <button class="reset" type="button" id="resetAll" hidden>Reset all my progress</button>
+  </footer>
+</div>
+
+<script>
+(function () {
+  // ---------- read the resources from the list ----------
+  var courses = [].map.call(document.querySelectorAll('.course'), function (sec) {
+    var items = [].map.call(sec.querySelectorAll('a.res'), function (a) {
+      var parts = a.getAttribute('href').split('/').filter(Boolean);
+      return { a: a, folder: a.dataset.folder || parts[parts.length - 1], ch: +a.dataset.ch, paper: +a.dataset.paper, name: a.textContent.trim() };
+    });
+    return { id: sec.dataset.course, name: sec.dataset.name, sec: sec, items: items };
+  });
+
+  function uniq(arr) { return arr.filter(function (v, i) { return arr.indexOf(v) === i; }); }
+  function papersLine(c) {
+    var chs = uniq(c.items.map(function (r) { return r.ch; })).length;
+    var ps = uniq(c.items.map(function (r) { return r.paper; })).sort(function (a, b) { return a - b; });
+    var run = ps.every(function (p, i) { return i === 0 || p === ps[i - 1] + 1; });
+    var pt = ps.length === 1 ? 'Paper ' + ps[0] : 'Papers ' + (run ? ps[0] + '–' + ps[ps.length - 1] : ps.join(', '));
+    return chs + (chs === 1 ? ' chapter' : ' chapters') + ' · ' + pt;
+  }
+
+  // ---------- saved progress (written by every resource) ----------
+  var prog = {};
+  try { prog = JSON.parse(localStorage.getItem('cshub-progress') || '{}') || {}; } catch (e) {}
+  var total = 0, chapters = 0, started = 0;
+  courses.forEach(function (c) {
+    chapters += uniq(c.items.map(function (r) { return r.ch; })).length;
+    c.items.forEach(function (r) {
+      total++;
+      var p = prog[c.id + '/' + r.folder];
+      r.pct = (p && p.m) ? Math.min(100, Math.round(100 * p.s / p.m)) : null;
+      if (r.pct !== null) started++;
+      // rebuild the row: chapter code, name, and the percentage once started
+      var h = '<span class="ch">CH' + String(r.ch).padStart(2, '0') + '</span><span class="rn"></span>';
+      if (r.pct !== null) h += '<span class="pct">' + r.pct + '%</span><span class="bar" aria-hidden="true"><i style="width:' + r.pct + '%"></i></span>';
+      r.a.innerHTML = h;
+      r.a.querySelector('.rn').textContent = r.name;
+      if (r.pct !== null) r.a.setAttribute('aria-label', r.name + ', ' + r.pct + '% of marks');
+    });
+  });
+
+  var tally = document.getElementById('tally');
+  tally.textContent = 'Free · ' + total + ' resources · ' + chapters + ' chapters';
+  if (started) {
+    tally.innerHTML = '';
+    tally.append('Free · ' + total + ' resources · ' + chapters + ' chapters · ');
+    var b = document.createElement('b'); b.textContent = 'Your progress: ' + started + ' of ' + total + ' started';
+    tally.append(b);
+    var reset = document.getElementById('resetAll');
+    reset.hidden = false;
+    reset.addEventListener('click', function () {
+      if (!confirm('Reset all your progress? Saved scores for every course in this browser will be cleared.')) return;
+      try { localStorage.clear(); } catch (e) {}
+      location.reload();
+    });
+  }
+
+  // ---------- seeded random, so the specks sit in the same places on every visit ----------
+  var seed = 7;
+  function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+
+  var sky = document.getElementById('sky'), html = '';
+  for (var i = 0; i < 300; i++) {
+    var x = rnd() * 100, y = rnd() * 100;
+    var o = 0.14 + rnd() * 0.4;
+    if (x > 62 && y > 18 && y < 58) o = Math.min(o, 0.18); // keep the headline area crisp
+    var s = rnd() < 0.3 ? 2 : 1, col = rnd() < 0.3 ? 'var(--speck-a)' : 'var(--speck-b)', tw = rnd() < 0.15, d = (rnd() * 5).toFixed(2);
+    html += '<span' + (tw ? ' class="tw"' : '') + ' style="left:' + x.toFixed(2) + '%;top:' + y.toFixed(2) + '%;width:' + s + 'px;height:' + s +
+      'px;background:' + col + ';opacity:' + o.toFixed(2) + ';--o:' + o.toFixed(2) + ';animation-delay:' + d + 's"></span>';
+  }
+  sky.innerHTML = html;
+
+  html = '';
+  for (i = 0; i < 140; i++) {
+    var a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * 44;
+    html += '<span style="left:' + (50 + r * Math.cos(a)).toFixed(2) + '%;top:' + (50 + r * Math.sin(a)).toFixed(2) + '%;opacity:' + (0.1 + rnd() * 0.4).toFixed(2) + '"></span>';
+  }
+  document.getElementById('dust').innerHTML = html;
+
+  // ---------- orbit: one dot per resource, in course order ----------
+  var ring = document.getElementById('ring'), dots = [], k = 0;
+  courses.forEach(function (c) {
+    c.items.forEach(function (r) {
+      var ang = (k++ / total) * Math.PI * 2 - Math.PI / 2;
+      var el = document.createElement('span');
+      el.style.left = (50 + 50 * Math.cos(ang)).toFixed(2) + '%';
+      el.style.top = (50 + 50 * Math.sin(ang)).toFixed(2) + '%';
+      ring.appendChild(el);
+      dots.push({ el: el, course: c.id, done: r.pct !== null });
+    });
+  });
+
+  // ---------- course buttons ----------
+  var tabs = [].slice.call(document.querySelectorAll('.tab'));
+  function pick(id, save) {
+    var c = courses.filter(function (x) { return x.id === id; })[0] || courses[0];
+    courses.forEach(function (x) { x.sec.hidden = x !== c; });
+    tabs.forEach(function (t) { t.setAttribute('aria-pressed', t.dataset.for === c.id ? 'true' : 'false'); });
+    dots.forEach(function (d) {
+      var mine = d.course === c.id;
+      d.el.style.backgroundColor = mine ? 'var(--dot-on)' : (started && d.done ? 'var(--dot-done)' : 'var(--dot-off)');
+      d.el.style.opacity = (started && mine && !d.done) ? '0.4' : '1';
+    });
+    document.getElementById('oCount').textContent = c.items.length;
+    document.getElementById('oName').textContent = c.name + ' resources';
+    document.getElementById('oPapers').textContent = papersLine(c);
+    if (save) try { localStorage.setItem('cshub-landing-course', c.id); } catch (e) {}
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { pick(t.dataset.for, true); }); });
+  var last = null; try { last = localStorage.getItem('cshub-landing-course'); } catch (e) {}
+  pick(last || 'igcse', false);
+
+  // ---------- 8-bit switch ----------
+  var W = [128, 64, 32, 16, 8, 4, 2, 1], bits = [0, 0, 1, 0, 1, 0, 1, 0];
+  var hints = {
+    255: 'All eight bits on: 255, the largest number one byte can hold.',
+    0: 'All bits off: 0.',
+    128: 'Only the most significant bit: 128.',
+    1: 'Only the least significant bit: 1.'
+  };
+  var box = document.getElementById('bits'), btns = [];
+  W.forEach(function (w, i) {
+    var wrap = document.createElement('div'); wrap.className = 'bit';
+    var bt = document.createElement('button'); bt.type = 'button'; bt.setAttribute('aria-label', 'Bit worth ' + w);
+    bt.addEventListener('click', function () { bits[i] = bits[i] ? 0 : 1; draw(); });
+    var lab = document.createElement('span'); lab.textContent = w; lab.setAttribute('aria-hidden', 'true');
+    wrap.append(bt, lab); box.append(wrap); btns.push(bt);
+  });
+  function draw() {
+    var n = bits.reduce(function (t, b, i) { return t + b * W[i]; }, 0);
+    var hex = n.toString(16).toUpperCase().padStart(2, '0');
+    btns.forEach(function (bt, i) { bt.textContent = bits[i]; bt.setAttribute('aria-pressed', bits[i] ? 'true' : 'false'); });
+    document.getElementById('readout').innerHTML = '<span class="k">const</span> byte = <span class="v">0b' +
+      bits.slice(0, 4).join('') + '_' + bits.slice(4).join('') + '</span><span class="c">; // ' + n + ', 0x' + hex + '</span>';
+    document.getElementById('hint').textContent = hints[n] || 'Each button is one bit. Can you make 255?';
+  }
+  draw();
+})();
+</script>
+<script>(function(){
+  var root=document.documentElement, M=['light','dark','disco'], cap=function(s){return s[0].toUpperCase()+s.slice(1)};
+  var box=document.querySelector('.modes'), one=document.querySelector('.cshub-mode');
+  function links(m){[].forEach.call(document.querySelectorAll('a[href*=".html"]'),function(a){var h=a.getAttribute('href');if(!/^https?:/.test(h))a.setAttribute('href',h.split('#')[0]+'#mode='+m)})}
+  function set(m,save){root.setAttribute('data-mode',m);if(save)try{localStorage.setItem('cshub-mode',m)}catch(e){}
+    if(location.hash.indexOf('mode=')>0)history.replaceState(null,'',location.pathname);
+    if(box)[].forEach.call(box.children,function(b){b.setAttribute('aria-pressed',b.dataset.m===m?'true':'false')});
+    if(one){var n=M[(M.indexOf(m)+1)%3];one.textContent=cap(m);one.setAttribute('aria-label','Colour mode: '+m+'. Change to '+n);one.onclick=function(){set(n,true)}}
+    links(m)}
+  if(box)box.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.dataset.m,true)});
+  set(root.getAttribute('data-mode'),false);
+})();
+</script>
+</body>
+</html>
