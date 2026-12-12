@@ -68,9 +68,10 @@
   .c-list{grid-column:1;grid-row:1;min-height:0;display:flex;flex-direction:column}
 
   h1{margin:0;font-weight:700;font-size:clamp(30px,5.2vh,44px);line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
-  .lede{margin:0;color:var(--muted)}
+  .say{margin:0 0 14px;font-weight:700;font-size:23px;line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
+  .lede{margin:0;color:var(--muted);text-wrap:pretty}
 
-  .tabs{margin-top:auto;display:flex;gap:4px}
+  .tabs{display:flex;gap:4px}
   .tab{flex:1;min-height:44px;padding:0 10px;border:1px solid var(--outline);background:transparent;color:var(--muted);cursor:pointer;font:inherit;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
   .tab:hover{color:var(--text);border-color:var(--muted)}
   .tab[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
@@ -221,6 +222,15 @@
     .cols{grid-template-rows:auto minmax(0,1fr);row-gap:16px}
     .cols>h1{font-size:clamp(44px,min(6vw,14vh - 40px),124px);line-height:1.05;white-space:nowrap;text-align:center}
     .c-text,.c-orbit,.c-list{grid-row:2}
+    /* right-hand column: the words scale with the space and the switches take the height that is left, so there is no gap */
+    .c-text{container-type:size;justify-content:center}
+    .say{font-size:clamp(22px,min(7.8cqw,7.4cqh),60px);margin-bottom:clamp(8px,2.4cqh,20px)}
+    .lede{font-size:clamp(14px,min(4cqw,2.9cqh),22px)}
+    .tab{min-height:clamp(44px,8cqh,72px);font-size:clamp(11px,1.9cqh,14px)}
+    .intro,.tabs{flex:0 0 auto}
+    .switch{flex:1 1 auto;min-height:0;max-height:470px;display:flex;flex-direction:column}   /* very tall monitors: stop stretching and centre beside the circle */
+    .bits{flex:1 1 auto;min-height:0}
+    .bit button{flex:1 1 auto;height:auto;min-height:40px;max-height:290px;font-size:clamp(18px,3.4cqh,30px)}
   }
 </style>
 </head>
@@ -242,7 +252,10 @@
     <h1 class="rise">Computer Science: One bit at a time</h1>
 
     <div class="c-text rise">
-      <p class="lede">Lessons to work through and exam-style questions with full mark points, for every chapter of Cambridge IGCSE, AS and A Level. Your progress is saved in this browser.</p>
+      <div class="intro">
+        <p class="say">Free interactive resources, chapter by chapter.</p>
+        <p class="lede">Work through each topic step by step, then try exam-style questions with full mark points. For Cambridge IGCSE, AS and A Level. Your progress is saved in this browser.</p>
+      </div>
 
       <div class="tabs" role="group" aria-label="Choose a course">
         <button class="tab" type="button" data-for="igcse" aria-pressed="true">IGCSE</button>
