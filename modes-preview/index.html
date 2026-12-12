@@ -148,12 +148,14 @@
 </style>
 <style id="modes">/* ===== Colour modes (mock-up). Dark is the live look, unchanged. ===== */
 :root{--accent-text:var(--accent);--accent-text-hover:var(--accent-hover);--on-accent:#080808;--focus:var(--accent);--fill-edge:var(--accent);
-  --speck-a:#FBD509;--speck-b:#EDEBE5;--dot-on:#FBD509;--dot-done:#EDEBE5;--dot-off:#3A3D3A;--ring:#262626;color-scheme:dark}
+  --speck-a:#FBD509;--speck-b:#EDEBE5;--dot-on:#FBD509;--dot-done:#EDEBE5;--dot-off:#3A3D3A;--ring:#262626;color-scheme:dark;
+  --d1:#EDEBE5;--d2:#6E746E;--d3:#FBD509;--d4:#979D97;--d5:#50554F}
 :root[data-mode=light]{color-scheme:light;
   --bg:#F3F5F4;--panel:#FFFFFF;--panel-2:#E9EDEB;--line:#CFD5D2;--rule:#D8DDDA;--outline:#8B938F;
   --text:#111417;--muted:#4E5653;--dim:#5C6461;--accent:#FBD509;--accent-hover:#FFE34D;--pink:#B0123F;--off:#C3CAC6;
   --accent-text:#6B5400;--accent-text-hover:#111417;--focus:#111417;--fill-edge:#111417;
-  --speck-a:#111417;--speck-b:#8B938F;--dot-on:#FBD509;--dot-done:#111417;--dot-off:#C3CAC6;--ring:#B9C1BD;--specks:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%23111417'%3E%3Crect x='12' y='30' width='1' height='1' opacity='.45'/%3E%3Crect x='71' y='9' width='2' height='2' opacity='.3'/%3E%3Crect x='133' y='51' width='1' height='1' opacity='.5'/%3E%3Crect x='201' y='22' width='1' height='1' opacity='.35'/%3E%3Crect x='44' y='96' width='1' height='1' opacity='.3'/%3E%3Crect x='170' y='118' width='2' height='2' opacity='.25'/%3E%3Crect x='98' y='147' width='1' height='1' opacity='.45'/%3E%3Crect x='226' y='171' width='1' height='1' opacity='.4'/%3E%3Crect x='19' y='190' width='2' height='2' opacity='.2'/%3E%3Crect x='141' y='214' width='1' height='1' opacity='.35'/%3E%3Crect x='63' y='229' width='1' height='1' opacity='.3'/%3E%3C/g%3E%3Cg fill='%23111417'%3E%3Crect x='112' y='83' width='1' height='1' opacity='.45'/%3E%3Crect x='212' y='77' width='2' height='2' opacity='.25'/%3E%3Crect x='31' y='141' width='1' height='1' opacity='.4'/%3E%3Crect x='183' y='201' width='1' height='1' opacity='.35'/%3E%3C/g%3E%3C/svg%3E")}
+  --speck-a:#111417;--speck-b:#8B938F;--dot-on:#FBD509;--dot-done:#111417;--dot-off:#C3CAC6;--ring:#B9C1BD;
+  --d1:#111417;--d2:#8B938F;--d3:#FBD509;--d4:#4E5653;--d5:#B4BCB8;--specks:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%23111417'%3E%3Crect x='12' y='30' width='1' height='1' opacity='.45'/%3E%3Crect x='71' y='9' width='2' height='2' opacity='.3'/%3E%3Crect x='133' y='51' width='1' height='1' opacity='.5'/%3E%3Crect x='201' y='22' width='1' height='1' opacity='.35'/%3E%3Crect x='44' y='96' width='1' height='1' opacity='.3'/%3E%3Crect x='170' y='118' width='2' height='2' opacity='.25'/%3E%3Crect x='98' y='147' width='1' height='1' opacity='.45'/%3E%3Crect x='226' y='171' width='1' height='1' opacity='.4'/%3E%3Crect x='19' y='190' width='2' height='2' opacity='.2'/%3E%3Crect x='141' y='214' width='1' height='1' opacity='.35'/%3E%3Crect x='63' y='229' width='1' height='1' opacity='.3'/%3E%3C/g%3E%3Cg fill='%23111417'%3E%3Crect x='112' y='83' width='1' height='1' opacity='.45'/%3E%3Crect x='212' y='77' width='2' height='2' opacity='.25'/%3E%3Crect x='31' y='141' width='1' height='1' opacity='.4'/%3E%3Crect x='183' y='201' width='1' height='1' opacity='.35'/%3E%3C/g%3E%3C/svg%3E")}
 :root[data-mode=disco]{
   --bg:#1C0A24;--panel:#270F31;--panel-2:#34163F;--line:#4C255A;--rule:#3B1A47;--outline:#7A4A8A;
   --text:#FFF4E6;--muted:#CDB4D3;--dim:#B79BBE;--accent:#FBD509;--accent-hover:#FFE34D;--pink:#FF7DB0;--off:#5A3268;
@@ -181,9 +183,8 @@
 [data-mode=light] .res .bar i{background:#111417}
 [data-mode=light] .orbit .dust span{background:#111417}
 [data-mode=disco] .floor{position:relative;z-index:1;flex:0 0 20px}
-.ball{display:none;position:absolute;inset:10%;width:80%;height:80%}
-[data-mode=disco] .ball{display:block}
-[data-mode=disco] .dust,[data-mode=disco] .ring.inner{display:none}
+.ball{position:absolute;inset:10%;width:80%;height:80%}
+.orbit .dust,.orbit .ring.inner{display:none}
 .ball .g{animation:glint 6s ease-in-out infinite}
 @keyframes glint{50%{fill-opacity:.35}}
 [data-mode=disco] .spin span{width:12px;height:12px;margin:-6px 0 0 -6px}
@@ -432,9 +433,8 @@ if(!/^(light|dark|disco)$/.test(m||''))m='dark';document.documentElement.setAttr
   });
 
   // ---------- course buttons ----------
-  // disco: the mirror ball's lights make room for the number and its captions
+  // the mirror ball's lights make room for the number and its captions
   function room() {
-    if (document.documentElement.getAttribute('data-mode') !== 'disco') return;
     var T = ['oCount', 'oName', 'oPapers'].map(function (id) { var r = document.createRange(); r.selectNodeContents(document.getElementById(id)); return r.getBoundingClientRect(); });
     [].forEach.call(document.querySelectorAll('.ball circle'), function (d) {
       var b = d.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2, r = b.width / 2 + 4;
