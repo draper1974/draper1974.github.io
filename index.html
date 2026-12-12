@@ -107,8 +107,9 @@
   .course[hidden]{display:none}
   .course + .course{border-top:1px solid var(--line)}
   .head{flex:0 0 auto;padding:16px 18px 12px;border-bottom:1px solid var(--line)}
-  .head .code{margin:0;color:var(--accent-text)}
-  .head .desc{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+  .head .code{margin:0;font-weight:700;font-size:23px;line-height:1.12;letter-spacing:-.03em}
+  .head .code span{color:var(--accent-text)}
+  .head .desc{margin:6px 0 0;line-height:1.5;color:var(--muted)}
   .list{flex:1 1 auto;min-height:0;overflow-y:auto;padding:8px 18px;scrollbar-width:thin;scrollbar-color:var(--outline) transparent}
   .res{position:relative;display:flex;gap:12px;padding:3px 0;font-size:13px;line-height:1.4;text-decoration:none}
   .res .ch{flex:0 0 46px;color:var(--pink);font-variant-numeric:tabular-nums}
@@ -227,6 +228,10 @@
     .say{font-size:clamp(22px,min(7.8cqw,7.4cqh),60px);margin-bottom:clamp(8px,2.4cqh,20px)}
     .lede{font-size:clamp(14px,min(4cqw,2.9cqh),22px)}
     .tab{min-height:clamp(44px,8cqh,72px);font-size:clamp(11px,1.9cqh,14px)}
+    /* the list's title and line match the sizes on the right (this column is 1.1 times as wide) */
+    .c-list{container-type:size}
+    .head .code{font-size:clamp(22px,min(7.09cqw,7.4cqh),60px)}
+    .head .desc{font-size:clamp(14px,min(3.636cqw,2.9cqh),22px)}
     .intro,.tabs{flex:0 0 auto}
     .switch{flex:1 1 auto;min-height:0;max-height:470px;display:flex;flex-direction:column}   /* very tall monitors: stop stretching and centre beside the circle */
     .bits{flex:1 1 auto;min-height:0}
@@ -295,8 +300,8 @@
 -->
         <section class="course" id="c-igcse" data-course="igcse" data-name="IGCSE" aria-label="IGCSE resources">
           <div class="head">
-            <p class="code caps">Cambridge IGCSE · 0478</p>
-            <p class="desc">Data representation to Boolean logic, taught step by step and tested with exam-style questions.</p>
+            <h2 class="code">CIE IGCSE <span>0478</span></h2>
+            <p class="desc">Data representation to Boolean logic.</p>
           </div>
           <div class="list">
             <a class="res" href="/igcse-cs-games/ch1-binary-loom/" data-ch="1" data-paper="1">The Binary Loom</a>
@@ -321,8 +326,8 @@
 
         <section class="course" id="c-as" data-course="as" data-name="AS Level" aria-label="AS Level resources">
           <div class="head">
-            <p class="code caps">Cambridge International AS · 9618</p>
-            <p class="desc">Information representation to software development, with real SQL you can run in The Dig Site.</p>
+            <h2 class="code">CIE AS Level <span>9618</span></h2>
+            <p class="desc">Information representation to software development.</p>
           </div>
           <div class="list">
             <a class="res" href="/as-cs-revision/ch1-deep-space-relay/" data-ch="1" data-paper="1">Deep Space Relay</a>
@@ -344,8 +349,8 @@
 
         <section class="course" id="c-alevel" data-course="alevel" data-name="A Level" aria-label="A Level resources">
           <div class="head">
-            <p class="code caps">Cambridge International A Level · 9618</p>
-            <p class="desc">Chapters 13 to 18 and 20.1. Chapter 19 and Chapter 20.2 are on the way.</p>
+            <h2 class="code">CIE A Level <span>9618</span></h2>
+            <p class="desc">CH 19 and 20.2 on the way.</p>
           </div>
           <div class="list">
             <a class="res" href="/alevel-cs-revision/ch13-bit-vault/" data-ch="13" data-paper="3">Bit Vault</a>
