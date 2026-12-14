@@ -85,9 +85,13 @@
   .bit button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
   .bit span{text-align:center;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
   .readout{margin:0;padding:10px 16px 0;border-top:1px solid var(--line);font-size:13px}
-  .readout .k{color:var(--pink)}
-  .readout .v{color:var(--accent-text)}
-  .readout .c{color:var(--muted)}
+  .readout .sum,.readout .c{display:block}
+  .readout .v{font-weight:700;color:var(--accent-text)}
+  .readout .c{color:var(--muted);font-variant-numeric:tabular-nums}
+  .readout .c span{white-space:nowrap}
+  /* disco: each number in the sum has the colour of its lit bit */
+  [data-mode=disco] .readout .w1{color:var(--d1)}[data-mode=disco] .readout .w2{color:var(--d2)}[data-mode=disco] .readout .w3{color:var(--d3)}
+  [data-mode=disco] .readout .w4{color:var(--d4)}[data-mode=disco] .readout .w5{color:var(--d5)}
   .hint{margin:0;padding:2px 16px 12px;font-size:13px;color:var(--muted)}
 
   /* orbit */
@@ -220,7 +224,7 @@
   /* the headline runs across the top, above all three columns */
   .cols>h1{grid-column:1/-1;grid-row:1;text-align:center}
   @media (min-width:1001px){
-    .cols{grid-template-rows:auto minmax(0,1fr);row-gap:16px}
+    .cols{grid-template-rows:auto minmax(0,max(545px,338px + 15vw));row-gap:16px;align-content:center}   /* tall screens (a full-screen iPad): stop growing and sit in the middle, so the switch keeps its shape */
     .cols>h1{font-size:clamp(44px,min(6vw,14vh - 40px),124px);line-height:1.05;white-space:nowrap;text-align:center}
     .c-text,.c-orbit,.c-list{grid-row:2}
     /* right-hand column: the words scale with the space and the switches take the height that is left, so there is no gap */
@@ -230,13 +234,30 @@
     .tab{min-height:clamp(44px,8cqh,72px);font-size:clamp(11px,1.9cqh,14px)}
     /* the list's title and line match the sizes on the right (this column is 1.1 times as wide) */
     .c-list{container-type:size}
+    .res{padding:clamp(1px,(100cqh - 445px)/32,3px) 0}   /* a little tighter on an iPad, so all 16 rows show */
     .head .code{font-size:clamp(22px,min(7.09cqw,7.4cqh),60px)}
     .head .desc{font-size:clamp(14px,min(3.636cqw,2.9cqh),22px)}
     .intro,.tabs{flex:0 0 auto}
     .switch{flex:1 1 auto;min-height:0;max-height:470px;display:flex;flex-direction:column}   /* very tall monitors: stop stretching and centre beside the circle */
     .bits{flex:1 1 auto;min-height:0}
-    .bit button{flex:1 1 auto;height:auto;min-height:40px;max-height:290px;font-size:clamp(18px,3.4cqh,30px)}
+    .bit button{flex:1 1 auto;height:auto;min-height:40px;max-height:calc(40px + 5.5vw);font-size:clamp(18px,3.4cqh,30px)}
   }
+  /* phones and small windows: everything stacks under the title, so it is all centred, like the circle */
+  @media (max-width:1000px){
+    .top{flex-direction:column;justify-content:center;gap:8px}
+    .top .right{flex-direction:column;justify-content:center;gap:8px}
+    .top .tally{order:2}
+    .top .tally,.c-text,.panel{text-align:center}
+    .lede{max-width:56ch;margin:0 auto;text-wrap:balance}
+    .nb,.tally b{white-space:nowrap}
+    .res{justify-content:center;gap:10px;padding:6px 0}
+    .res .ch,.res .rn{flex:0 1 auto}
+    .res .ch{flex-shrink:0}
+    .res .bar{left:25%;right:25%}
+    .res .bar i{margin:0 auto}     /* grows from the middle */
+    .bottom{flex-direction:column;justify-content:center;text-align:center}
+  }
+  @media (max-width:700px){.modes{width:100%}}
 </style>
 </head>
 <body>
@@ -259,7 +280,7 @@
     <div class="c-text rise">
       <div class="intro">
         <p class="say">Free interactive resources, chapter by chapter.</p>
-        <p class="lede">Work through each topic step by step, then try exam-style questions with full mark points. For Cambridge IGCSE, AS and A Level. Your progress is saved in this browser.</p>
+        <p class="lede">Work through each topic step by step, then try <span class="nb">exam-style</span> questions with full mark points. For Cambridge IGCSE, AS and A Level. Your progress is saved in this browser.</p>
       </div>
 
       <div class="tabs" role="group" aria-label="Choose a course">
@@ -523,8 +544,10 @@
     var n = bits.reduce(function (t, b, i) { return t + b * W[i]; }, 0);
     var hex = n.toString(16).toUpperCase().padStart(2, '0');
     btns.forEach(function (bt, i) { bt.textContent = bits[i]; bt.setAttribute('aria-pressed', bits[i] ? 'true' : 'false'); });
-    document.getElementById('readout').innerHTML = '<span class="k">const</span> byte = <span class="v">0b' +
-      bits.slice(0, 4).join('') + '_' + bits.slice(4).join('') + '</span><span class="c">; // ' + n + ', 0x' + hex + '</span>';
+    // the sum under the bits, e.g. 32 + 8 + 2 = 42, then the same number in binary, denary and hex
+    var on = W.map(function (w, i) { return bits[i] ? '<span class="w' + (i % 5 + 1) + '">' + w + '</span>' : ''; }).filter(Boolean);
+    document.getElementById('readout').innerHTML = '<span class="sum">' + (on.join(' + ') || 'No bits on') + ' = <span class="v">' + n + '</span></span>' +
+      '<span class="c"><span>Binary ' + bits.slice(0, 4).join('') + ' ' + bits.slice(4).join('') + '</span> · <span>Denary ' + n + '</span> · <span>Hex ' + hex + '</span></span>';
     document.getElementById('hint').textContent = hints[n] || 'Each button is one bit. Can you make 255?';
   }
   draw();
