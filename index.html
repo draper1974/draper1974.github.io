@@ -234,7 +234,19 @@
     .tab{min-height:clamp(44px,8cqh,72px);font-size:clamp(11px,1.9cqh,14px)}
     /* the list's title and line match the sizes on the right (this column is 1.1 times as wide) */
     .c-list{container-type:size}
-    .res{padding:clamp(1px,(100cqh - 445px)/32,3px) 0}   /* a little tighter on an iPad, so all 16 rows show */
+    /* chapter rows grow with the box: the text size is worked out from the box height and the number of chapters (13, 14 or 16), and capped by the box width */
+    .list{--n:13}
+    .list:has(>.res:nth-child(14)){--n:14}
+    .list:has(>.res:nth-child(15)){--n:15}
+    .list:has(>.res:nth-child(16)){--n:16}
+    .res{font-size:clamp(13px,min((90cqh - 117px)/(var(--n) * 1.75),(100cqw - 40px)/22),22px);line-height:1.35;gap:.9em;padding:clamp(1px,(100cqh - 445px)/32,.2em) 0}   /* a little tighter on a small iPad, so all 16 rows show */
+    .res .ch{flex-basis:3.55em}
+    .res .bar{left:4.45em}
+    /* both side sections are centred, to mirror the circle; the list sits in the middle as one block, so codes and names still line up */
+    .c-text,.panel{text-align:center}
+    .lede{margin:0 auto;max-width:46ch;text-wrap:balance}
+    .list{display:grid;grid-template-columns:fit-content(100%);justify-content:center;align-content:start}
+    .res{text-align:left}
     .head .code{font-size:clamp(22px,min(7.09cqw,7.4cqh),60px)}
     .head .desc{font-size:clamp(14px,min(3.636cqw,2.9cqh),22px)}
     .intro,.tabs{flex:0 0 auto}
