@@ -202,14 +202,6 @@
   /* the name: the domain leads, the rest is quieter */
   .brand .name span{font-weight:400;color:var(--muted)}
 
-  /* ===== landing page ===== */
-  .top{padding-top:8px;padding-bottom:8px}
-  .top .right{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-  [data-mode=light] .mark i:first-child,[data-mode=light] .bit button[aria-pressed=true]{outline:1px solid var(--text);outline-offset:-1px}
-  [data-mode=light] .bit button[aria-pressed=true]:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
-  [data-mode=light] .spin span{border:1px solid #111417}
-  [data-mode=light] .res .bar i{background:#111417}
-  .floor{position:relative;z-index:1;flex:0 0 20px}
   /* shaded dots: a light from the top left gives each dot a highlight and a darker lower-right edge, so it reads as a small ball.
      One layer sits over the row and is cut to the dots (centres every 20px). The row moves in 20px steps, so the shading always lines up.
      Two layers: a glow that brightens, and a plain shadow, so the colours and the binary message are unchanged. */
@@ -223,6 +215,14 @@
     background:
       radial-gradient(circle at 7.2px 6.4px,rgba(255,255,255,.32) 0,rgba(255,255,255,0) 1.7px) 0 0/20px 20px repeat-x,
       radial-gradient(circle at 8.4px 8px,rgba(0,0,0,0) 0,rgba(0,0,0,0) 3.4px,rgba(0,0,0,.34) 9.4px) 0 0/20px 20px repeat-x}
+  /* ===== landing page ===== */
+  .top{padding-top:8px;padding-bottom:8px}
+  .top .right{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  [data-mode=light] .mark i:first-child,[data-mode=light] .bit button[aria-pressed=true]{outline:1px solid var(--text);outline-offset:-1px}
+  [data-mode=light] .bit button[aria-pressed=true]:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+  [data-mode=light] .spin span{border:1px solid #111417}
+  [data-mode=light] .res .bar i{background:#111417}
+  .floor{position:relative;z-index:1;flex:0 0 20px}
   .ball{position:absolute;inset:10%;width:80%;height:80%}
   .ball .g{animation:glint 6s ease-in-out infinite}
   @keyframes glint{50%{fill-opacity:.35}}
