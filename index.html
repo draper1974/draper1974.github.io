@@ -129,6 +129,12 @@
   /* footer */
   .bottom{position:relative;z-index:1;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px 24px;padding:12px 32px;border-top:1px solid var(--rule);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   .bottom p{margin:0}
+  /* social links: same text style as the footer, 44px tall tap targets, on the right */
+  .social{margin-left:auto;display:flex;flex:0 0 auto;justify-content:center}
+  .social a{display:inline-flex;align-items:center;min-height:44px;margin:-14px 0;padding:0 10px;color:var(--muted);text-decoration:none}   /* the 44px tap area reaches into the footer's padding, so the footer stays the same height */
+  .social a:hover{color:var(--text)}
+  .social a:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+  .social + .reset{margin-left:0}
   .reset{flex:0 0 auto;min-height:32px;padding:0 12px;border:1px solid var(--outline);background:transparent;color:var(--muted);cursor:pointer;font:inherit;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
   .reset:hover{color:var(--text);border-color:var(--muted)}
   .reset[hidden]{display:none}
@@ -268,6 +274,8 @@
     .res .bar{left:25%;right:25%}
     .res .bar i{margin:0 auto}     /* grows from the middle */
     .bottom{flex-direction:column;justify-content:center;text-align:center}
+    .social{margin:0 auto;flex-wrap:wrap}
+    .social a{margin:-5px 0}   /* stacked: keep clear of the line above */
   }
   @media (max-width:700px){.modes{width:100%}}
 </style>
@@ -409,6 +417,11 @@
 
   <footer class="bottom">
     <p>Independent revision resources, not affiliated with or endorsed by Cambridge University Press &amp; Assessment</p>
+    <nav class="social" aria-label="purecompsci on social media">
+      <a href="https://www.instagram.com/purecompsci/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@purecompsci" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.facebook.com/profile.php?id=61597577546576" target="_blank" rel="noopener">Facebook</a>
+    </nav>
     <button class="reset" type="button" id="resetAll" hidden>Reset all my progress</button>
   </footer>
 </div>
@@ -588,5 +601,6 @@
   show(saved());
 })();
 </script>
+<script type="module" src="/purecompsci-orbit-3d.js"></script>
 </body>
 </html>
