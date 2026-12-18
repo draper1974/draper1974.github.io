@@ -134,6 +134,27 @@
   @media (max-width:430px){.modes{width:100%}.modes button{flex:1;padding:0 6px}.bits{gap:3px;padding:12px}.bit i{font-size:18px}}
   @media (prefers-reduced-motion:reduce){.tw{animation:none}}
 </style>
+<style id="rh-rounded">
+/* Rounded corners for the "Page not found" page (404.html in all four repositories), matching the main page. Look only: same layout, words and links. */
+.mark i{border-radius:2px!important}
+/* colour mode: one pill with a highlight that slides to the chosen mode (as on the main page) */
+.modes{position:relative;display:grid;grid-template-columns:repeat(3,1fr);border-radius:999px;isolation:isolate}
+.modes button{position:relative;z-index:1;border-radius:999px;transition:color .25s}
+.modes button+button{border-left:0}
+.modes button[aria-pressed=true]{background:transparent;color:var(--bg)}
+.modes::before{content:"";position:absolute;z-index:0;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/3);border-radius:999px;background:var(--text);transition:transform .32s cubic-bezier(.3,.7,.2,1)}
+.modes:has([data-m=dark][aria-pressed=true])::before{transform:translateX(100%)}
+.modes:has([data-m=disco][aria-pressed=true])::before{transform:translateX(200%)}
+/* course buttons are pills; the binary panel is a rounded box with rounded bits, like the main page's switch */
+.go a{border-radius:999px}
+.error{border-radius:20px}
+.bit i{border-radius:11px}
+@supports (corner-shape:squircle){
+.error{corner-shape:squircle;border-radius:34px}
+.bit i{corner-shape:squircle;border-radius:18px}
+}
+@media (prefers-reduced-motion:reduce){.modes::before{transition:none}}
+</style>
 </head>
 <body>
 <div class="shell">
