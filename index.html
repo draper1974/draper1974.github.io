@@ -303,6 +303,11 @@
   .panel{border:0;background:transparent}
   .course{gap:8px}
   .head,.list,.foot{border:1px solid var(--line);background:var(--panel);border-radius:20px}
+  /* the IGCSE tab has two links at the bottom: the hub and the Shorts page */
+  .feet{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .feet .foot{padding-left:8px;padding-right:8px}
+  @media (max-width:420px){.feet{grid-template-columns:1fr}}
+  @media (min-width:1001px) and (max-width:1120px){.feet .foot{padding-left:2px;padding-right:2px;letter-spacing:.03em;white-space:nowrap}}   /* narrow column: keep each on one line */
   /* right column: the heading and paragraph get a box too */
   .intro{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:16px 18px 14px}
   @media (min-width:1001px){
@@ -437,7 +442,10 @@
             <a class="res" href="/igcse-cs-games/ch9-data-detective/" data-ch="9" data-paper="2">Data Detective</a>
             <a class="res" href="/igcse-cs-games/ch10-logic-gate-quest/" data-ch="10" data-paper="2">Logic Gate Quest</a>
           </div>
-          <div class="foot caps"><a class="card" href="/igcse-cs-games/">Open the IGCSE hub ›</a></div>
+          <div class="feet">
+            <div class="foot caps"><a class="card" href="/igcse-cs-games/">Open the IGCSE hub ›</a></div>
+            <div class="foot caps"><a class="card" href="/shorts/">Watch the shorts ›</a></div>
+          </div>
         </section>
 
         <section class="course" id="c-as" data-course="as" data-name="AS Level" aria-label="AS Level resources">
