@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shorts – IGCSE Computer Science, one topic a minute | purecompsci.com</title>
+<meta name="description" content="Free animated revision videos for Cambridge IGCSE 0478 Computer Science, each a minute or less, with a matching game to practise the topic.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="purecompsci.com">
+<meta property="og:title" content="Computer Science shorts: one topic, one minute">
+<meta property="og:description" content="Watch a topic in a minute, then practise it in a free game. For Cambridge IGCSE 0478.">
+<meta property="og:url" content="https://www.purecompsci.com/shorts/">
+<meta property="og:image" content="https://www.purecompsci.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=TASA+Orbiter:wght@400;500;700&display=swap" rel="stylesheet">
+<script>(function(){var m=null;try{m=localStorage.getItem('cshub-mode')}catch(e){}document.documentElement.setAttribute('data-mode',/^(light|dark|disco)$/.test(m||'')?m:'disco')})();</script>
+<style>
+  /* copied from the main page: colours for the three modes, the row of lights, the colour switch, the name and the social links */
+  :root{
+    --bg:#080808;
+    --panel:#0E0E0E;
+    --line:#222222;       
+    --rule:#1C1C1C;       
+    --outline:#2A2A2A;    
+    --text:#EDEBE5;
+    --muted:#979D97;
+    --dim:#7E847E;
+    --accent:#FBD509;
+    --accent-hover:#FFE34D;
+    --pink:#FF6B8A;
+    --off:#3A3D3A;        
+    --font:'TASA Orbiter', Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  .caps{font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.02em}
+  .mark{display:inline-flex;gap:3px}
+  .mark i{width:6px;height:16px;background:var(--accent)}
+  .mark i:nth-child(2){background:var(--text)}
+  .mark i:nth-child(3){background:var(--muted)}
+  .social a{display:inline-flex;align-items:center;min-height:44px;margin:-14px 0;padding:0 10px;color:var(--muted);text-decoration:none}
+  .social a:hover{color:var(--text)}
+  .social a:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+  :root{--accent-text:var(--accent);--accent-text-hover:var(--accent-hover);--on-accent:#080808;--focus:var(--accent);--fill-edge:var(--accent);
+    --speck-a:#FBD509;--speck-b:#EDEBE5;--dot-on:#FBD509;--dot-done:#EDEBE5;--dot-off:#3A3D3A;--ring:#262626;color-scheme:dark;
+    --d1:#EDEBE5;--d2:#6E746E;--d3:#FBD509;--d4:#979D97;--d5:#50554F}
+  :root[data-mode=light]{color-scheme:light;
+    --bg:#F3F5F4;--panel:#FFFFFF;--panel-2:#E9EDEB;--line:#CFD5D2;--rule:#D8DDDA;--outline:#8B938F;
+    --text:#111417;--muted:#4E5653;--dim:#5C6461;--accent:#FBD509;--accent-hover:#FFE34D;--pink:#B0123F;--off:#C3CAC6;
+    --accent-text:#6B5400;--accent-text-hover:#111417;--focus:#111417;--fill-edge:#111417;
+    --speck-a:#111417;--speck-b:#8B938F;--dot-on:#FBD509;--dot-done:#111417;--dot-off:#C3CAC6;--ring:#B9C1BD;
+    --d1:#111417;--d2:#8B938F;--d3:#FBD509;--d4:#4E5653;--d5:#B4BCB8;--specks:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%23111417'%3E%3Crect x='12' y='30' width='1' height='1' opacity='.45'/%3E%3Crect x='71' y='9' width='2' height='2' opacity='.3'/%3E%3Crect x='133' y='51' width='1' height='1' opacity='.5'/%3E%3Crect x='201' y='22' width='1' height='1' opacity='.35'/%3E%3Crect x='44' y='96' width='1' height='1' opacity='.3'/%3E%3Crect x='170' y='118' width='2' height='2' opacity='.25'/%3E%3Crect x='98' y='147' width='1' height='1' opacity='.45'/%3E%3Crect x='226' y='171' width='1' height='1' opacity='.4'/%3E%3Crect x='19' y='190' width='2' height='2' opacity='.2'/%3E%3Crect x='141' y='214' width='1' height='1' opacity='.35'/%3E%3Crect x='63' y='229' width='1' height='1' opacity='.3'/%3E%3C/g%3E%3Cg fill='%23111417'%3E%3Crect x='112' y='83' width='1' height='1' opacity='.45'/%3E%3Crect x='212' y='77' width='2' height='2' opacity='.25'/%3E%3Crect x='31' y='141' width='1' height='1' opacity='.4'/%3E%3Crect x='183' y='201' width='1' height='1' opacity='.35'/%3E%3C/g%3E%3C/svg%3E")}
+  :root[data-mode=disco]{
+    --bg:#1C0A24;--panel:#270F31;--panel-2:#34163F;--line:#4C255A;--rule:#3B1A47;--outline:#7A4A8A;
+    --text:#FFF4E6;--muted:#CDB4D3;--dim:#B79BBE;--accent:#FBD509;--accent-hover:#FFE34D;--pink:#FF7DB0;--off:#5A3268;
+    --dot-off:#5A3268;--ring:#5A3268;--speck-a:#FBD509;--speck-b:#FF7DB0;
+    --d1:#FF7DB0;--d2:#3ED9C8;--d3:#FF9A4D;--d4:#79B8FF;--d5:#B9E35C}
+  .modes{display:flex;border:1px solid var(--outline)}
+  .modes button{min-height:44px;padding:0 14px;border:0;background:transparent;color:var(--muted);cursor:pointer;font:500 11px/1 var(--font);letter-spacing:.12em;text-transform:uppercase}
+  .modes button+button{border-left:1px solid var(--outline)}
+  .modes button:hover{color:var(--text)}
+  .modes button[aria-pressed=true]{background:var(--text);color:var(--bg)}
+  .modes button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  .floor{height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1760' height='20'%3E%3Cpath fill='%231B1B1B' d='M2.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M42.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M82.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M802.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M842.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M862.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M962.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1002.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1022.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1082.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FBD509' d='M22.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M62.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M582.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M622.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M982.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1042.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1062.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1582.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23EDEBE5' d='M182.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M302.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M762.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M782.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1182.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1622.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23979D97' d='M342.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M822.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M882.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M902.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M922.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M942.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1302.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1342.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3C/svg%3E") 0 0/1760px 20px repeat-x;animation:floor-name 176s steps(88) infinite}
+  :root[data-mode=light] .floor{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1760' height='20'%3E%3Cpath fill='%23DDE2DF' d='M2.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M42.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M82.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M802.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M842.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M862.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M962.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1002.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1022.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1082.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M1722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FBD509' stroke='%23111417' d='M23 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M63 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M503 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M583 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M623 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M983 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1043 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1063 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1103 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1463 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1563 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1583 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0'/%3E%3Cpath fill='%23111417' stroke='%23111417' d='M183 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M223 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M263 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M303 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M663 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M763 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M783 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1143 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1183 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1623 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1683 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1743 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0'/%3E%3Cpath fill='%238B938F' stroke='%23111417' d='M343 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M383 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M443 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M823 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M883 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M903 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M923 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M943 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1303 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1343 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1403 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M1423 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0'/%3E%3C/svg%3E")}
+  :root[data-mode=disco] .floor{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20'%3E%3Cpath fill='%2334163F' d='M2.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M42.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M62.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M82.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M122.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M142.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M162.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M202.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M222.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M262.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M282.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M322.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M362.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M402.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M422.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M482.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M522.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M542.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M562.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M582.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M642.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M682.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M702.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FF7DB0' d='M22.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M102.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%233ED9C8' d='M182.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M242.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M302.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23FF9A4D' d='M342.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M382.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M442.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M462.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%2379B8FF' d='M502.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M602.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M622.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3Cpath fill='%23B9E35C' d='M662.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M722.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M742.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M762.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0M782.5 10a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0'/%3E%3C/svg%3E") 0 0/800px 20px repeat-x;animation:floor 80s steps(40) infinite}
+  @keyframes floor{to{background-position-x:-800px}}
+  @keyframes floor-name{to{background-position-x:-1760px}}
+  .brand .name span{font-weight:400;color:var(--muted)}
+  .floor::before,.floor::after{content:"";position:absolute;inset:0;pointer-events:none;
+    -webkit-mask:radial-gradient(circle at 10px 10px,#000 6.9px,rgba(0,0,0,0) 7.5px) 0 0/20px 20px repeat-x;
+            mask:radial-gradient(circle at 10px 10px,#000 6.9px,rgba(0,0,0,0) 7.5px) 0 0/20px 20px repeat-x}
+  .floor::before{mix-blend-mode:overlay;   
+    background:radial-gradient(circle at 7.4px 6.6px,rgba(255,255,255,.9) 0,rgba(255,255,255,.35) 2px,rgba(255,255,255,0) 4.6px) 0 0/20px 20px repeat-x}
+  :root[data-mode=light] .floor::before{opacity:.4}
+  .floor::after{   
+    background:
+      radial-gradient(circle at 7.2px 6.4px,rgba(255,255,255,.32) 0,rgba(255,255,255,0) 1.7px) 0 0/20px 20px repeat-x,
+      radial-gradient(circle at 8.4px 8px,rgba(0,0,0,0) 0,rgba(0,0,0,0) 3.4px,rgba(0,0,0,.34) 9.4px) 0 0/20px 20px repeat-x}
+  [data-mode=light] .mark i:first-child{outline:1px solid var(--text);outline-offset:-1px}
+  .floor{position:relative;z-index:1;flex:0 0 20px}
+  .mark i{border-radius:2px}
+  .modes{position:relative;display:grid;grid-template-columns:repeat(3,1fr);border-radius:999px;isolation:isolate}
+  .modes button{position:relative;z-index:1;border-radius:999px;transition:color .25s}
+  .modes button+button{border-left:0}
+  .modes button[aria-pressed=true]{background:transparent;color:var(--bg)}
+  .modes::before{content:"";position:absolute;z-index:0;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/3);border-radius:999px;background:var(--text);transition:transform .32s cubic-bezier(.3,.7,.2,1)}
+  .modes:has([data-m=dark][aria-pressed=true])::before{transform:translateX(100%)}
+  .modes:has([data-m=disco][aria-pressed=true])::before{transform:translateX(200%)}
+  .social a{position:relative;isolation:isolate}
+  .social a::before{content:"";position:absolute;z-index:-1;inset:9px 3px;border:1px solid var(--line);border-radius:999px;transition:background-color .15s,border-color .15s}
+  .social a:hover::before{background:var(--panel-2);border-color:var(--outline)}
+  .social a:focus-visible{outline-offset:-9px;border-radius:999px}
+
+  /* the Shorts page */
+  html,body{margin:0;background:var(--bg)}
+  body{min-height:100vh;display:flex;flex-direction:column;color:var(--text);font:400 15px/1.6 var(--font)}
+  a{color:var(--text)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+  .top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;padding:8px 32px;border-bottom:1px solid var(--rule)}
+  .brand{color:inherit;text-decoration:none;min-height:44px}
+  .right{display:flex;align-items:center;gap:20px}
+  .back{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none}
+  .back:hover{color:var(--text)}
+  .floor{flex:0 0 20px}
+  main{flex:1 0 auto;width:100%;max-width:1240px;margin:0 auto;padding:36px 32px 48px}
+  h1{margin:0;text-align:center;font-weight:700;font-size:clamp(34px,6vw,76px);line-height:1.05;letter-spacing:-.035em;text-wrap:balance}
+  .lede{margin:14px auto 0;max-width:52ch;text-align:center;font-size:17px;color:var(--muted);text-wrap:balance}
+  h2{margin:44px 0 16px;font-weight:700;font-size:23px;line-height:1.15;letter-spacing:-.03em}
+  h2 .no{margin-right:.3em;font-weight:400;letter-spacing:0;color:var(--pink)}
+  .shorts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+  .short{display:flex;flex-direction:column;min-width:0;padding:10px;border:1px solid var(--line);background:var(--panel);border-radius:20px;scroll-margin:24px}
+  .short:target{border-color:var(--accent-text);box-shadow:0 0 0 1px var(--accent-text)}
+  .play{display:block;border-radius:12px}
+  .pic{position:relative;display:block;aspect-ratio:9/16;overflow:hidden;border-radius:12px;background:#0B1430}
+  .pic img{display:block;width:100%;height:100%;object-fit:cover}
+  .go{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;display:grid;place-items:center;border-radius:50%;background:#FBD509;color:#080808;box-shadow:0 0 0 6px rgba(8,8,8,.35);transition:transform .18s}
+  .go svg{width:30px;height:30px;fill:currentColor}
+  .play:hover .go{transform:scale(1.1)}
+  .len{position:absolute;right:8px;bottom:8px;padding:2px 8px;border-radius:999px;background:rgba(8,8,8,.82);color:#fff;font-size:12px;line-height:1.5;font-variant-numeric:tabular-nums}
+  h3{margin:12px 4px 0;font-weight:700;font-size:17px;line-height:1.2;letter-spacing:-.02em}
+  .line{margin:4px 4px 12px;font-size:14px;line-height:1.4;color:var(--muted)}
+  .prac{margin-top:auto;display:block;padding:9px 12px 10px;border:1px solid var(--outline);border-radius:12px;text-decoration:none;line-height:1.3;transition:background-color .15s}
+  .prac:hover{background:var(--panel-2,var(--line));border-color:var(--accent-text)}
+  .prac .caps{display:block;margin-bottom:3px;font-size:10px;letter-spacing:.08em;color:var(--accent-text)}
+  .prac .game{font-size:14px}
+  .more{margin:40px auto 0;text-align:center;color:var(--muted);text-wrap:balance}
+  .more a{color:var(--accent-text)}
+  .bottom{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;padding:12px 32px;border-top:1px solid var(--rule);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .bottom p{margin:0}
+  .social{display:flex;flex:0 0 auto;justify-content:center}
+
+  /* the player: a pop-up with the video and its practice link */
+  dialog{box-sizing:border-box;width:fit-content;max-width:calc(100vw - 24px);max-height:calc(100dvh - 16px);padding:14px;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--text)}
+  dialog::backdrop{background:rgba(0,0,0,.78)}
+  .box{--h:min(calc(100dvh - 60px),760px);position:relative;display:grid;grid-template-columns:auto 270px;gap:24px}
+  .frame{height:var(--h);width:calc(var(--h)*9/16);overflow:hidden;border-radius:12px;background:#0B1430}
+  .frame iframe{display:block;width:100%;height:100%;border:0}
+  .about{display:flex;flex-direction:column;justify-content:center;padding-right:10px}
+  .about h2{margin:0 0 6px;font-size:26px}
+  .about p{margin:0 0 20px;color:var(--muted)}
+  .cta{display:block;padding:12px 18px 13px;border-radius:14px;background:var(--accent);color:var(--on-accent);box-shadow:inset 0 0 0 1px var(--fill-edge);text-decoration:none;line-height:1.3}
+  .cta:hover{background:var(--accent-hover)}
+  .cta .caps{display:block;letter-spacing:.08em}
+  .cta b{font-size:18px;letter-spacing:-.02em}
+  .yt{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;margin-top:8px;font-size:14px;color:var(--muted)}
+  .yt:hover{color:var(--text)}
+  .x{position:absolute;right:0;top:0;width:44px;height:44px;padding:0;border:1px solid var(--outline);border-radius:50%;background:var(--panel);color:var(--text);font:400 22px/1 var(--font);cursor:pointer}
+  .x:hover{border-color:var(--text)}
+
+  @media (max-width:1100px){.shorts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media (max-width:1000px){
+    .top{flex-direction:column;justify-content:center;padding:14px 20px;gap:8px}
+    .bottom{flex-direction:column;justify-content:center;text-align:center;padding:12px 20px}
+    .social{margin:0 auto;flex-wrap:wrap}
+    .social a{margin:-5px 0}
+  }
+  @media (max-width:860px){.shorts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:700px){
+    .right{width:100%;flex-direction:column;gap:4px}
+    .modes{width:100%}
+    .modes button{padding:0 6px}
+    main{padding:28px 16px 40px}
+    .box{--h:min(calc(100dvh - 230px),calc((100vw - 54px)*16/9));grid-template-columns:minmax(0,1fr);gap:12px;justify-items:center}
+    .about{width:100%;padding:0}
+    .about h2{display:flex;align-items:center;min-height:44px;padding-right:54px;font-size:21px;margin:-4px 0 8px}
+    .about p{display:none}
+    .cta{padding:9px 16px 10px}
+    .yt{margin-top:2px}
+    .x{top:calc(var(--h) + 8px)}   /* beside the title, clear of the video */
+  }
+  @media (max-width:600px){
+    .shorts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .short{padding:7px;border-radius:16px}
+    .play,.pic{border-radius:10px}
+    .go{width:46px;height:46px;margin:-23px 0 0 -23px}
+    h3{margin:10px 3px 0;font-size:16px}
+    .line{margin:3px 3px 10px;font-size:13px}
+    .prac{padding:8px 9px 9px;border-radius:10px}
+    .prac .game{font-size:13px}
+  }
+  @media (prefers-reduced-motion:reduce){.modes::before,.social a::before,.go,.prac{transition:none}.play:hover .go{transform:none}}
+  @supports (corner-shape:squircle){.short,dialog{corner-shape:squircle;border-radius:32px}}
+</style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/" aria-label="purecompsci main page"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="name">purecompsci <span>: shorts</span></span></a>
+    <span class="right">
+      <a class="back caps" href="/">‹ All resources</a>
+      <div class="modes" role="group" aria-label="Colour mode"><button type="button" data-m="light">Light</button><button type="button" data-m="dark">Dark</button><button type="button" data-m="disco">Disco</button></div>
+    </span>
+  </header>
+  <div class="floor" aria-hidden="true"></div>
+
+  <main>
+    <h1>Shorts&nbsp;: One&nbsp;topic, one&nbsp;minute</h1>
+    <p class="lede">Watch a topic in a minute or less, then practise it in the matching game. For Cambridge IGCSE 0478.</p>
+<!-- one <li class="short"> per video, built by Revision Hub theme/shorts/build_shorts.py. purecompsci.com/shorts/#for-loops goes straight to that card. -->
+    <section aria-labelledby="ch7">
+      <h2 id="ch7"><span class="no">CH07</span> Algorithm design and problem-solving</h2>
+      <ul class="shorts">
+        <li class="short" id="linear-search">
+          <a class="play" href="https://www.youtube.com/shorts/rzuORJXAGc4" data-yt="rzuORJXAGc4" target="_blank" rel="noopener" aria-label="Play the short: Linear Search"><span class="pic"><img src="posters/linear-search.jpg" width="432" height="768" alt="" loading="lazy"><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="len" aria-hidden="true">0:48</span></span></a>
+          <h3>Linear Search</h3>
+          <p class="line">Check each item in turn until you find a match.</p>
+          <a class="prac" href="/igcse-cs-games/ch7-signal-box/"><span class="caps">Now practise it</span><span class="game">The Signal Box, Level 3</span></a>
+        </li>
+        <li class="short" id="totalling">
+          <a class="play" href="https://www.youtube.com/shorts/2GY-aOCRffY" data-yt="2GY-aOCRffY" target="_blank" rel="noopener" aria-label="Play the short: Totalling"><span class="pic"><img src="posters/totalling.jpg" width="432" height="768" alt="" loading="lazy"><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="len" aria-hidden="true">0:50</span></span></a>
+          <h3>Totalling</h3>
+          <p class="line">Keep a running total in one variable.</p>
+          <a class="prac" href="/igcse-cs-games/ch8-track-day/"><span class="caps">Now practise it</span><span class="game">Track Day, Level 2</span></a>
+        </li>
+        <li class="short" id="counting">
+          <a class="play" href="https://www.youtube.com/shorts/pP3GKg1oJK4" data-yt="pP3GKg1oJK4" target="_blank" rel="noopener" aria-label="Play the short: Counting"><span class="pic"><img src="posters/counting.jpg" width="432" height="768" alt="" loading="lazy"><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="len" aria-hidden="true">0:51</span></span></a>
+          <h3>Counting</h3>
+          <p class="line">Count only the items that meet a condition.</p>
+          <a class="prac" href="/igcse-cs-games/ch8-track-day/"><span class="caps">Now practise it</span><span class="game">Track Day, Level 2</span></a>
+        </li>
+        <li class="short" id="max-min-average">
+          <a class="play" href="https://www.youtube.com/shorts/YPN7_JJYEi8" data-yt="YPN7_JJYEi8" target="_blank" rel="noopener" aria-label="Play the short: Max, Min &amp; Average"><span class="pic"><img src="posters/max-min-average.jpg" width="432" height="768" alt="" loading="lazy"><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="len" aria-hidden="true">0:57</span></span></a>
+          <h3>Max, Min &amp; Average</h3>
+          <p class="line">Find the highest, the lowest and the mean.</p>
+          <a class="prac" href="/igcse-cs-games/ch8-track-day/"><span class="caps">Now practise it</span><span class="game">Track Day, Level 2</span></a>
+        </li>
+        <li class="short" id="trace-tables">
+          <a class="play" href="https://www.youtube.com/shorts/t8DYgvijuSk" data-yt="t8DYgvijuSk" target="_blank" rel="noopener" aria-label="Play the short: Trace Tables"><span class="pic"><img src="posters/trace-tables.jpg" width="432" height="768" alt="" loading="lazy"><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="len" aria-hidden="true">0:52</span></span></a>
+          <h3>Trace Tables</h3>
+          <p class="line">Dry-run an algorithm that uses MOD and DIV.</p>
+          <a class="prac" href="/igcse-cs-games/ch7-signal-box/"><span class="caps">Now practise it</span><span class="game">The Signal Box, Level 2</span></a>
+        </li>
+        <li class="short" id="validation-checks">
+          <a class="play" href="https://www.youtube.com/shorts/GET3cnkWalg" data-yt="GET3cnkWalg" target="_blank" rel="noopener" aria-label="Play the short: Validation Checks"><span class="pic"><img src="posters/validation-checks.jpg" width="432" height="768" alt="" loading="lazy"><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="len" aria-hidden="true">0:47</span></span></a>
+          <h3>Validation Checks</h3>
+          <p class="line">Six checks that input data is sensible.</p>
+          <a class="prac" href="/igcse-cs-games/ch7-code-factory/"><span class="caps">Now practise it</span><span class="game">Code Factory, Level 1</span></a>
+        </li>
+        <li class="short" id="test-data">
+          <a class="play" href="https://www.youtube.com/shorts/iCKo0lHNL38" data-yt="iCKo0lHNL38" target="_blank" rel="noopener" aria-label="Play the short: Test Data"><span class="pic"><img src="posters/test-data.jpg" width="432" height="768" alt="" loading="lazy"><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="len" aria-hidden="true">0:52</span></span></a>
+          <h3>Test Data</h3>
+          <p class="line">Normal, abnormal, extreme and boundary.</p>
+          <a class="prac" href="/igcse-cs-games/ch7-code-factory/"><span class="caps">Now practise it</span><span class="game">Code Factory, Level 2</span></a>
+        </li>
+        <li class="short" id="all-together">
+          <a class="play" href="https://www.youtube.com/shorts/KEQ9tB0FIYE" data-yt="KEQ9tB0FIYE" target="_blank" rel="noopener" aria-label="Play the short: All Together"><span class="pic"><img src="posters/all-together.jpg" width="432" height="768" alt="" loading="lazy"><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="len" aria-hidden="true">0:51</span></span></a>
+          <h3>All Together</h3>
+          <p class="line">Total, count, max, min and average in one loop.</p>
+          <a class="prac" href="/igcse-cs-games/ch7-signal-box/"><span class="caps">Now practise it</span><span class="game">The Signal Box, Level 3</span></a>
+        </li>
+        <li class="short" id="find-the-error">
+          <a class="play" href="https://www.youtube.com/shorts/QP4v7_vMt7c" data-yt="QP4v7_vMt7c" target="_blank" rel="noopener" aria-label="Play the short: Find the Error"><span class="pic"><img src="posters/find-the-error.jpg" width="432" height="768" alt="" loading="lazy"><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="len" aria-hidden="true">1:00</span></span></a>
+          <h3>Find the Error</h3>
+          <p class="line">Can you spot the three mistakes?</p>
+          <a class="prac" href="/igcse-cs-games/ch7-code-factory/"><span class="caps">Now practise it</span><span class="game">Code Factory, Level 3</span></a>
+        </li>
+      </ul>
+    </section>
+    <section aria-labelledby="ch8">
+      <h2 id="ch8"><span class="no">CH08</span> Programming</h2>
+      <ul class="shorts">
+        <li class="short" id="for-loops">
+          <a class="play" href="https://www.youtube.com/shorts/8QjeBg41F2M" data-yt="8QjeBg41F2M" target="_blank" rel="noopener" aria-label="Play the short: FOR Loops"><span class="pic"><img src="posters/for-loops.jpg" width="432" height="768" alt="" loading="lazy"><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="len" aria-hidden="true">0:48</span></span></a>
+          <h3>FOR Loops</h3>
+          <p class="line">Repeat a set number of times.</p>
+          <a class="prac" href="/igcse-cs-games/ch8-track-day/"><span class="caps">Now practise it</span><span class="game">Track Day, Level 1</span></a>
+        </li>
+        <li class="short" id="while-loops">
+          <a class="play" href="https://www.youtube.com/shorts/jUN1ANKnjmc" data-yt="jUN1ANKnjmc" target="_blank" rel="noopener" aria-label="Play the short: WHILE Loops"><span class="pic"><img src="posters/while-loops.jpg" width="432" height="768" alt="" loading="lazy"><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="len" aria-hidden="true">0:42</span></span></a>
+          <h3>WHILE Loops</h3>
+          <p class="line">Check the condition before every repeat.</p>
+          <a class="prac" href="/igcse-cs-games/ch8-track-day/"><span class="caps">Now practise it</span><span class="game">Track Day, Level 3</span></a>
+        </li>
+      </ul>
+    </section>
+    <p class="more">More shorts are on the way. <a href="/igcse-cs-games/">Open the IGCSE hub</a> for every game.<br>Nothing loads from YouTube until you press play.</p>
+  </main>
+
+  <footer class="bottom">
+    <p>Independent revision resources, not affiliated with or endorsed by Cambridge University Press &amp; Assessment</p>
+    <nav class="social" aria-label="purecompsci on social media">
+      <a href="https://www.instagram.com/purecompsci/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@purecompsci" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.youtube.com/@purecompsci" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.facebook.com/profile.php?id=61597577546576" target="_blank" rel="noopener">Facebook</a>
+    </nav>
+  </footer>
+
+  <dialog id="player" aria-labelledby="pt">
+    <div class="box">
+      <div class="frame" id="frame"></div>
+      <div class="about">
+        <h2 id="pt"></h2>
+        <p id="pl"></p>
+        <a class="cta" id="pg"><span class="caps">Now practise it</span><b></b></a>
+        <a class="yt" id="py" target="_blank" rel="noopener">Watch on YouTube</a>
+      </div>
+      <button class="x" type="button" id="px" aria-label="Close the video">×</button>
+    </div>
+  </dialog>
+<script>
+(function () {
+  // play a short in the pop-up. YouTube is only contacted once a video is chosen.
+  var d = document.getElementById('player'), frame = document.getElementById('frame'), id = function (x) { return document.getElementById(x); };
+  if (!d.showModal) return;   // very old browsers: the links simply open YouTube
+  document.querySelector('main').addEventListener('click', function (e) {
+    var a = e.target.closest('.play');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    var c = a.closest('.short'), t = c.querySelector('h3').textContent, p = c.querySelector('.prac');
+    id('pt').textContent = t;
+    id('pl').textContent = c.querySelector('.line').textContent;
+    id('pg').href = p.getAttribute('href');
+    id('pg').querySelector('b').textContent = p.querySelector('.game').textContent;
+    id('py').href = a.href;
+    var f = document.createElement('iframe');
+    f.title = t + ' (video)';
+    f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&playsinline=1&rel=0';
+    frame.replaceChildren(f);
+    d.showModal();
+    id('px').focus({preventScroll: true});   // not the video, or it would swallow the Escape key
+  });
+  d.addEventListener('close', function () { frame.replaceChildren(); });          // stops the video
+  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });     // a click outside the box
+  id('px').addEventListener('click', function () { d.close(); });
+})();
+</script>
+<script>
+(function () {
+  // colour modes: Light / Dark / Disco, remembered in this browser (cshub-mode)
+  var root = document.documentElement, M = ['light', 'dark', 'disco'];
+  var all = document.querySelector('.modes'), one = document.querySelector('#cshub-bar .cshub-mode');
+  function saved() { try { var m = localStorage.getItem('cshub-mode'); return M.indexOf(m) < 0 ? 'disco' : m; } catch (e) { return root.getAttribute('data-mode') || 'disco'; } }
+  function show(m) {
+    root.setAttribute('data-mode', m);
+    if (all) [].forEach.call(all.children, function (b) { b.setAttribute('aria-pressed', b.dataset.m === m ? 'true' : 'false'); });
+    if (one) {
+      one.textContent = m;
+      one.setAttribute('aria-label', 'Colour mode: ' + m + '. Change to ' + M[(M.indexOf(m) + 1) % 3]);
+    }
+    window.dispatchEvent(new Event('cshub-mode'));
+  }
+  function pick(m) { try { localStorage.setItem('cshub-mode', m); } catch (e) {} show(m); }
+  if (all) all.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) pick(b.dataset.m); });
+  if (one) one.addEventListener('click', function () { pick(M[(M.indexOf(root.getAttribute('data-mode')) + 1) % 3]); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) show(saved()); });              // back button
+  window.addEventListener('storage', function (e) { if (e.key === 'cshub-mode') show(saved()); });   // changed in another tab
+  show(saved());
+})();
+</script>
+</body>
+</html>
