@@ -303,10 +303,11 @@
   .panel{border:0;background:transparent}
   .course{gap:8px}
   .head,.list,.foot{border:1px solid var(--line);background:var(--panel);border-radius:20px}
-  /* the IGCSE tab has two links at the bottom: the hub and the Shorts page */
+  /* the IGCSE tab has two links under the title: the hub and the Shorts page */
   .feet{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .feet .foot{padding-left:8px;padding-right:8px}
-  @media (max-width:420px){.feet{grid-template-columns:1fr}}
+  @media (max-width:420px){.feet .foot{padding-left:2px;padding-right:2px;letter-spacing:.03em;white-space:nowrap}}   /* phones: still side by side, so the chapter list stays high up */
+  @media (max-width:339px){.feet{grid-template-columns:1fr}}
   @media (min-width:1001px) and (max-width:1120px){.feet .foot{padding-left:2px;padding-right:2px;letter-spacing:.03em;white-space:nowrap}}   /* narrow column: keep each on one line */
   /* right column: the heading and paragraph get a box too */
   .intro{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:16px 18px 14px}
@@ -424,6 +425,10 @@
             <h2 class="code">CIE IGCSE <span>0478</span></h2>
             <p class="desc">Data representation to Boolean logic.</p>
           </div>
+          <div class="feet">
+            <div class="foot caps"><a class="card" href="/igcse-cs-games/">Open the IGCSE hub ›</a></div>
+            <div class="foot caps"><a class="card" href="/shorts/">Watch the shorts ›</a></div>
+          </div>
           <div class="list">
             <a class="res" href="/igcse-cs-games/ch1-binary-loom/" data-ch="1" data-paper="1">The Binary Loom</a>
             <a class="res" href="/igcse-cs-games/ch2-packet-post/" data-ch="2" data-paper="1">Packet Post</a>
@@ -442,10 +447,6 @@
             <a class="res" href="/igcse-cs-games/ch9-data-detective/" data-ch="9" data-paper="2">Data Detective</a>
             <a class="res" href="/igcse-cs-games/ch10-logic-gate-quest/" data-ch="10" data-paper="2">Logic Gate Quest</a>
           </div>
-          <div class="feet">
-            <div class="foot caps"><a class="card" href="/igcse-cs-games/">Open the IGCSE hub ›</a></div>
-            <div class="foot caps"><a class="card" href="/shorts/">Watch the shorts ›</a></div>
-          </div>
         </section>
 
         <section class="course" id="c-as" data-course="as" data-name="AS Level" aria-label="AS Level resources">
@@ -453,6 +454,7 @@
             <h2 class="code">CIE AS Level <span>9618</span></h2>
             <p class="desc">Information representation to software development.</p>
           </div>
+          <div class="foot caps"><a class="card" href="/as-cs-revision/">Open the AS Level hub ›</a></div>
           <div class="list">
             <a class="res" href="/as-cs-revision/ch1-deep-space-relay/" data-ch="1" data-paper="1">Deep Space Relay</a>
             <a class="res" href="/as-cs-revision/ch2-skyport/" data-ch="2" data-paper="1">Skyport</a>
@@ -468,7 +470,6 @@
             <a class="res" href="/as-cs-revision/ch11-shipyard/" data-ch="11" data-paper="2">The Shipyard</a>
             <a class="res" href="/as-cs-revision/ch12-theme-park/" data-ch="12" data-paper="2">The Theme Park</a>
           </div>
-          <div class="foot caps"><a class="card" href="/as-cs-revision/">Open the AS Level hub ›</a></div>
         </section>
 
         <section class="course" id="c-alevel" data-course="alevel" data-name="A Level" aria-label="A Level resources">
@@ -476,6 +477,7 @@
             <h2 class="code">CIE A Level <span>9618</span></h2>
             <p class="desc">CH 19 and 20.2 on the way.</p>
           </div>
+          <div class="foot caps"><a class="card" href="/alevel-cs-revision/">Open the A Level hub ›</a></div>
           <div class="list">
             <a class="res" href="/alevel-cs-revision/ch13-bit-vault/" data-ch="13" data-paper="3">Bit Vault</a>
             <a class="res" href="/alevel-cs-revision/ch14-packet-run/" data-ch="14" data-paper="3">Packet Run</a>
@@ -492,7 +494,6 @@
             <a class="res" href="/alevel-cs-revision/ch20-machine-room/" data-ch="20" data-paper="4">The Machine Room</a>
             <a class="res" href="/alevel-cs-revision/ch20-case-closed/" data-ch="20" data-paper="4">Case Closed</a>
           </div>
-          <div class="foot caps"><a class="card" href="/alevel-cs-revision/">Open the A Level hub ›</a></div>
         </section>
       </div>
     </div>
